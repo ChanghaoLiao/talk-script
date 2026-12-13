@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Final Project · Liao’s talk</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #002D72;
+      --spirit: #68ACE5;
+      --tint: #CFE1F5;
+      --paper: #fff;
+      --ink: var(--navy);
+      --muted: #54627B;
+      --quiet: #B7C1D1;
+      --rule: #D8DEE8;
+      --wash: #EEF3FA;
+      --accent: var(--navy);
+      --display: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+      --text: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --numeral: "DIN Condensed", "Bahnschrift", "Arial Narrow", "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: #071630;
+      color: var(--ink);
+      font: 16px/1.5 var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .presentation {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      width: min(100vw, calc(100dvh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: var(--paper);
+      container-type: inline-size;
+      overflow: hidden;
+    }
+    .stage { height: 100%; }
+    h1, h2, p, figure, ol, ul, blockquote { margin: 0; }
+
+    .slide {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 3.2cqw 6cqw 2.8cqw;
+      background: var(--paper);
+      color: var(--ink);
+      animation: fade .3s both;
+    }
+    .kicker {
+      display: flex;
+      align-items: baseline;
+      gap: 1.2cqw;
+      margin-bottom: 1.6cqw;
+      padding-bottom: .8cqw;
+      border-bottom: 1px solid var(--ink);
+      color: var(--muted);
+      font-size: 1.3cqw;
+      line-height: 1.3;
+    }
+    .kicker b { color: var(--ink); font-weight: 600; }
+    h1 { font-family: var(--display); font-weight: 900; font-size: 3.5cqw; line-height: 1.22; }
+    .scene-wrap { flex: 1; min-height: 0; margin: 1.1cqw 0 .6cqw; }
+    svg.scene { display: block; width: 100%; height: 100%; overflow: visible; }
+    .source { min-height: 1.6cqw; padding-right: 9cqw; color: var(--muted); font-size: 1.05cqw; line-height: 1.5; }
+    .source a { white-space: nowrap; }
+
+    svg text { font-family: var(--text); fill: var(--ink); }
+    svg .serif { font-family: var(--display); font-weight: 900; }
+    svg .num { font-family: var(--numeral); font-weight: 700; }
+    svg .semi { font-weight: 600; }
+    svg .muted { fill: var(--muted); }
+    svg .quiet { fill: var(--quiet); }
+    svg .onink { fill: var(--paper); }
+    .f-ink { fill: var(--accent); }
+    .f-mid { fill: var(--spirit); }
+    .f-tint { fill: var(--tint); }
+    .f-quiet { fill: var(--quiet); }
+    .f-wash { fill: var(--wash); }
+    .f-paper { fill: var(--paper); }
+    .s-ink { fill: none; stroke: var(--ink); }
+    .s-quiet { fill: none; stroke: var(--quiet); }
+    .s-rule { fill: none; stroke: var(--rule); }
+    .ic { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .f-ink, .f-mid, .f-tint, .f-quiet, .f-wash { print-color-adjust: exact; }
+
+    .slide.opening { --paper: var(--navy); --ink: #fff; --muted: #BCCDE8; --rule: #31579A; --quiet: #6C8BC0; print-color-adjust: exact; }
+    .opening .kicker { border-bottom-color: var(--rule); }
+    .opening h1 { margin-top: auto; font-size: 6.2cqw; line-height: 1.2; }
+    .opening .caption { margin: 1.8cqw 0 auto; color: var(--muted); font-size: 1.85cqw; line-height: 1.4; }
+    .opening .mark { position: absolute; pointer-events: none; }
+    .mark-check { right: 6cqw; bottom: 9cqw; width: 21cqw; }
+    .mark-two { left: 6cqw; right: 6cqw; bottom: 5.4cqw; }
+    .opening.with-foot { padding-bottom: 17cqw; }
+    .mark svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+    .progress { position: absolute; top: 3.5cqw; right: 6cqw; display: flex; gap: .95cqw; pointer-events: none; }
+    .progress span { display: flex; gap: .22cqw; }
+    .progress i { width: 1.05cqw; height: .3cqw; background: var(--rule); print-color-adjust: exact; }
+    .progress i.done { background: var(--quiet); }
+    .progress i.now { background: var(--ink); }
+    .page-count { position: absolute; right: 6cqw; bottom: 2.8cqw; color: var(--muted); font-size: 1.05cqw; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .on-dark .progress i { background: #31579A; }
+    .on-dark .progress i.done { background: #7F9CCB; }
+    .on-dark .progress i.now { background: #fff; }
+    .on-dark .page-count { color: #BCCDE8; }
+
+    .voice { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 3cqw; align-items: center; height: 100%; }
+    .voice blockquote { position: relative; padding-top: 4.6cqw; font-family: var(--display); font-size: 3.5cqw; font-weight: 700; line-height: 1.42; text-wrap: pretty; }
+    .voice blockquote::before { content: "“"; position: absolute; left: -.3cqw; top: -1.6cqw; font-size: 10cqw; line-height: 1; }
+    .voice figcaption { margin-top: 1.8cqw; color: var(--muted); font-size: 1.5cqw; }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+    .panel { display: flex; flex-direction: column; padding: 2.2cqw 3cqw 2cqw; background: var(--paper); color: var(--ink); }
+    .panel:first-child { padding-left: 0; }
+    .panel.dark { --paper: var(--navy); --ink: #fff; --muted: #BCCDE8; --quiet: #6C8BC0; --rule: #31579A; print-color-adjust: exact; }
+    .panel h2 { font-family: var(--display); font-size: 3.3cqw; font-weight: 900; line-height: 1.2; }
+    .panel svg { display: block; width: 100%; height: auto; margin: auto 0; overflow: visible; }
+    .panel dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7cqw 1.4cqw; margin: 0; align-items: baseline; }
+    .panel dt { color: var(--muted); font-size: 1.3cqw; white-space: nowrap; }
+    .panel dd { margin: 0; font-size: 1.75cqw; line-height: 1.4; }
+    .panel dd.key { font-size: 2cqw; font-weight: 600; white-space: nowrap; }
+
+    @keyframes fade { from { opacity: 0; } }
+    @keyframes rise { from { transform: scaleY(0); } }
+    @keyframes widen { from { transform: scaleX(0); } }
+    @keyframes pop { from { transform: scale(0); opacity: 0; } }
+    @keyframes draw { from { stroke-dashoffset: var(--len); } }
+    @keyframes shift { from { transform: translateX(var(--dx)); } }
+    @keyframes tilt { from { transform: rotate(0deg); } }
+    @keyframes run-before { 0% { transform: translateX(0); } 66.8%, 100% { transform: translateX(714px); } }
+    @keyframes run-after { 0% { transform: translateX(0); } 16.3%, 100% { transform: translateX(279px); } }
+    @keyframes hit-before { 0%, 66.7% { fill: var(--paper); } 66.8%, 100% { fill: var(--ink); } }
+    @keyframes hit-after { 0%, 16.2% { fill: var(--paper); } 16.3%, 100% { fill: var(--ink); } }
+    @keyframes hit-text-before { 0%, 66.7% { fill: var(--ink); } 66.8%, 100% { fill: var(--paper); } }
+    @keyframes hit-text-after { 0%, 16.2% { fill: var(--ink); } 16.3%, 100% { fill: var(--paper); } }
+    @keyframes flow { to { stroke-dashoffset: -64; } }
+    .a-fade { animation: fade .6s both; animation-delay: var(--d, 0s); }
+    .a-up, .a-down { transform-box: fill-box; animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+    .a-up { transform-origin: 50% 100%; }
+    .a-down { transform-origin: 50% 0; }
+    .a-wide { transform-box: fill-box; transform-origin: 0 50%; animation: widen .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+    .a-pop { transform-box: fill-box; transform-origin: center; animation: pop .45s cubic-bezier(.2, .9, .3, 1.3) both; animation-delay: var(--d, 0s); }
+    .a-draw { stroke-dasharray: var(--len); animation: draw 1.2s cubic-bezier(.4, 0, .2, 1) both; animation-delay: var(--d, 0s); }
+    .a-shift { animation: shift .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+    .a-tilt, .a-untilt { animation: tilt 1.1s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: .5s; }
+    .a-tilt { transform-box: view-box; transform-origin: 380px 520px; transform: rotate(13deg); }
+    .a-untilt { transform-box: fill-box; transform-origin: center; transform: rotate(-13deg); }
+    .a-run-before { animation: run-before 4s linear infinite; }
+    .a-run-after { animation: run-after 4s linear infinite; }
+    .a-hit-before rect { animation: hit-before 4s linear infinite; }
+    .a-hit-before text { animation: hit-text-before 4s linear infinite; }
+    .a-hit-after rect { animation: hit-after 4s linear infinite; }
+    .a-hit-after text { animation: hit-text-after 4s linear infinite; }
+    .a-flow { stroke-dasharray: 20 12; animation: flow 1.6s linear infinite; }
+
+    .controls {
+      position: absolute;
+      inset: auto 0 0 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: .6cqw;
+      height: 3.2cqw;
+      padding: 0 6cqw;
+      background: #fff;
+      border-top: 1px solid #D8DEE8;
+      color: #54627B;
+      font-size: 1.1cqw;
+      opacity: 0;
+      transition: opacity .15s;
+    }
+    .controls:hover, .controls:focus-within, .reading .controls { opacity: 1; }
+    .controls .hint { margin-right: auto; }
+    .page-buttons { display: flex; gap: .5cqw; }
+    button { padding: .3cqw .8cqw; color: #002D72; background: #fff; border: 1px solid #D8DEE8; font: inherit; cursor: pointer; }
+    button:hover:not(:disabled) { background: #EEF3FA; }
+    button:disabled { color: #8A96AB; cursor: default; }
+
+    @media (hover: none) { body:not(.reading) .controls { pointer-events: none; } }
+
+    .reading .stage { overflow: auto; padding: 0 6cqw 4cqw; }
+    .reading .progress, .reading .page-count { display: none; }
+    .notes { max-width: 74cqw; padding-block: 3.2cqw; }
+    .notes h1 { margin-bottom: 1.6cqw; }
+    .notes h2 { margin: 2.4cqw 0 .6cqw; padding-top: 1.2cqw; border-top: 1px solid var(--ink); font-family: var(--display); font-size: max(15px, 2.1cqw); font-weight: 900; }
+    .notes p:not(.kicker) { margin: .8em 0; font-size: max(13px, 1.5cqw); line-height: 1.75; }
+    .notes .page-mark { display: inline-block; margin-right: .5em; padding: 0 .45em; border: 1px solid var(--quiet); color: var(--muted); font-size: .82em; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sr-only { width: 1px; height: 1px; position: absolute; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    :lang(en) { --display: "Charter", "Georgia", "Songti SC", serif; }
+    :lang(en) h1 { font-size: 3.05cqw; letter-spacing: -.01em; }
+    :lang(en) .opening h1 { font-size: 5cqw; line-height: 1.16; letter-spacing: -.015em; }
+    :lang(en) .voice blockquote { padding-top: 0; font-size: 3.1cqw; line-height: 1.36; }
+    :lang(en) .voice blockquote::before { content: none; }
+    :lang(en) .panel h2 { font-size: 2.5cqw; }
+    :lang(en) .panel dd { font-size: 1.55cqw; }
+    :lang(en) .panel dd.key { font-size: 1.75cqw; white-space: normal; }
+    :lang(en) .notes h2 { line-height: 1.3; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media print {
+      @page { size: 13.333333in 7.5in; margin: 0; }
+      *, *::before, *::after { animation: none !important; }
+      body, .presentation { display: block; min-height: 0; background: white; }
+      .presentation { width: 100%; aspect-ratio: auto; overflow: visible; }
+      .stage { height: auto; }
+      .controls, .progress, .page-count { display: none; }
+      .slide[hidden] { display: flex !important; }
+      .slide { break-inside: avoid; break-after: page; height: 56.24cqw; }
+      #action-industry { break-after: auto; }
+      .reading .slide { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <style>.home-link{display:none}@media (hover:none){.home-link{display:block;position:fixed;left:max(.5rem,env(safe-area-inset-left));top:max(.4rem,env(safe-area-inset-top));z-index:9;padding:.35rem .7rem;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:14px/1.2 -apple-system,"Helvetica Neue",sans-serif;text-decoration:none}}</style>
+  <a class="home-link" href="./">Script</a>
+  <div class="presentation">
+    <main class="stage">
+      <section id="insight" class="slide opening" aria-labelledby="insight-title">
+        <p class="kicker"><b>Insight 2</b><span>Software engineering job postings</span></p>
+        <h1 id="insight-title">Engineers who build features<br>are asked more often to find<br>the cause and verify the result</h1>
+        <p class="caption">Job postings from 2024 and 2026, compared</p>
+        <div class="mark mark-check"><svg viewBox="0 0 420 320" aria-hidden="true"><polyline points="24,170 150,292 396,28" fill="none" stroke="var(--spirit)" stroke-width="34" stroke-linejoin="round" stroke-linecap="round" class="a-draw" style="--len:540;--d:.35s"/></svg></div>
+      </section>
+
+      <section id="all-roles" class="slide" aria-labelledby="all-title" hidden>
+        <p class="kicker"><b>Insight 2</b><span>All roles, eight skill themes</span></p>
+        <h1 id="all-title">Technical depth and verification rose the most</h1>
+        <figure class="scene-wrap"><svg class="scene" viewBox="0 0 1760 760" role="img" aria-label="Column chart of the change in mention rate for eight skill themes. Performance and technical depth up 15.8 percentage points; verification and QA up 10.1; documentation and context up 6.0; specification and orchestration up 3.9; mentorship up 0.7; people management down 2.5; legacy enterprise stack down 10.0; development process management down 14.8.">
+<text x="1760.0" y="30.0" font-size="26" class="muted" text-anchor="end">Change in mention rate, 2026 minus 2024 (percentage points)</text>
+<rect x="44.0" y="155.5" width="132" height="276.5" class="f-ink a-up" style="--d:0.15s"/>
+<text x="110.0" y="474.0" font-size="27" class="semi" text-anchor="middle">Performance &amp;</text>
+<text x="110.0" y="508.0" font-size="27" class="semi" text-anchor="middle">technical depth</text>
+<g class="a-fade" style="--d:0.70s"><text x="110.0" y="135.5" font-size="128" class="num" text-anchor="middle">+15.8</text></g>
+<text x="110.0" y="546.0" font-size="26" class="muted" text-anchor="middle">31.7% → 47.5%</text>
+<rect x="264.0" y="255.2" width="132" height="176.8" class="f-ink a-up" style="--d:0.20s"/>
+<text x="330.0" y="474.0" font-size="27" class="semi" text-anchor="middle">Verification</text>
+<text x="330.0" y="508.0" font-size="27" class="semi" text-anchor="middle">&amp; QA</text>
+<g class="a-fade" style="--d:0.75s"><text x="330.0" y="235.2" font-size="128" class="num" text-anchor="middle">+10.1</text></g>
+<text x="330.0" y="546.0" font-size="26" class="muted" text-anchor="middle">66.8% → 76.9%</text>
+<rect x="484.0" y="327.0" width="132" height="105.0" class="f-quiet a-up" style="--d:0.25s"/>
+<text x="550.0" y="474.0" font-size="27" class="muted" text-anchor="middle">Documentation</text>
+<text x="550.0" y="508.0" font-size="27" class="muted" text-anchor="middle">&amp; context</text>
+<g class="a-fade" style="--d:0.80s"><text x="550.0" y="313.0" font-size="50" class="num muted" text-anchor="middle">+6.0</text></g>
+<rect x="704.0" y="363.8" width="132" height="68.2" class="f-quiet a-up" style="--d:0.30s"/>
+<text x="770.0" y="474.0" font-size="27" class="muted" text-anchor="middle">Specification &amp;</text>
+<text x="770.0" y="508.0" font-size="27" class="muted" text-anchor="middle">orchestration</text>
+<g class="a-fade" style="--d:0.85s"><text x="770.0" y="349.8" font-size="50" class="num muted" text-anchor="middle">+3.9</text></g>
+<rect x="924.0" y="419.8" width="132" height="12.2" class="f-quiet a-up" style="--d:0.35s"/>
+<text x="990.0" y="474.0" font-size="27" class="muted" text-anchor="middle">Mentorship</text>
+<g class="a-fade" style="--d:0.90s"><text x="990.0" y="405.8" font-size="50" class="num muted" text-anchor="middle">+0.7</text></g>
+<rect x="1144.0" y="432.0" width="132" height="43.8" class="f-quiet a-down" style="--d:0.40s"/>
+<text x="1210.0" y="414.0" font-size="27" class="muted" text-anchor="middle">management</text>
+<text x="1210.0" y="380.0" font-size="27" class="muted" text-anchor="middle">People</text>
+<g class="a-fade" style="--d:0.95s"><text x="1210.0" y="524.8" font-size="50" class="num muted" text-anchor="middle">−2.5</text></g>
+<rect x="1364.0" y="432.0" width="132" height="175.0" class="f-quiet a-down" style="--d:0.45s"/>
+<text x="1430.0" y="414.0" font-size="27" class="muted" text-anchor="middle">enterprise stack</text>
+<text x="1430.0" y="380.0" font-size="27" class="muted" text-anchor="middle">Legacy</text>
+<g class="a-fade" style="--d:1.00s"><text x="1430.0" y="656.0" font-size="50" class="num muted" text-anchor="middle">−10.0</text></g>
+<rect x="1584.0" y="432.0" width="132" height="259.0" class="f-quiet a-down" style="--d:0.50s"/>
+<text x="1650.0" y="414.0" font-size="27" class="muted" text-anchor="middle">management</text>
+<text x="1650.0" y="380.0" font-size="27" class="muted" text-anchor="middle">Dev process</text>
+<g class="a-fade" style="--d:1.05s"><text x="1650.0" y="740.0" font-size="50" class="num muted" text-anchor="middle">−14.8</text></g>
+<rect x="0" y="430.5" width="1760" height="3" class="f-ink"/>
+</svg></figure>
+        <p class="source">Ads with valid labels: 24,274 in 2024 and 35,198 in 2026. Windows: January and April 2024; March and April 2026. <a href="https://zenodo.org/records/20321172" target="_blank" rel="noopener noreferrer">Job posting data</a></p>
+      </section>
+
+      <section id="non-testing" class="slide" aria-labelledby="non-testing-title" hidden>
+        <p class="kicker"><b>Insight 2</b><span>The same comparison without test roles</span></p>
+        <h1 id="non-testing-title">Even without test roles, verification ranks first</h1>
+        <figure class="scene-wrap"><svg class="scene" viewBox="0 0 1760 760" role="img" aria-label="Mention rates of eight skill themes in non-test job ads. Verification and QA: 64.3% in 2024, 75.6% in 2026, ranked first. Performance and technical depth 48.5%; documentation and context 45.6%; development process management 45.3%; mentorship 30.6%; specification and orchestration 30.2%; legacy enterprise stack 11.0%; people management 2.0%. Across all roles, verification and QA went from 66.8% to 76.9%.">
+<text x="0.0" y="44.0" font-size="30" class="muted">Share of 2026 non-test job ads</text>
+<text x="0.0" y="86.0" font-size="30" class="muted">that mention verification &amp; QA</text>
+<g class="a-fade" style="--d:0.20s"><text x="-8.0" y="348.0" font-size="300" class="num">75.6%</text></g>
+<g class="a-pop" style="--d:0.60s"><rect x="0" y="410" width="104" height="132" rx="8" class="f-ink"/><rect x="18" y="440" width="68" height="7" class="f-paper"/><rect x="18" y="464" width="68" height="7" class="f-paper"/><rect x="18" y="488" width="68" height="7" class="f-paper"/><rect x="18" y="512" width="40" height="7" class="f-paper"/></g>
+<g class="a-pop" style="--d:0.72s"><rect x="128" y="410" width="104" height="132" rx="8" class="f-ink"/><rect x="146" y="440" width="68" height="7" class="f-paper"/><rect x="146" y="464" width="68" height="7" class="f-paper"/><rect x="146" y="488" width="68" height="7" class="f-paper"/><rect x="146" y="512" width="40" height="7" class="f-paper"/></g>
+<g class="a-pop" style="--d:0.84s"><rect x="256" y="410" width="104" height="132" rx="8" class="f-ink"/><rect x="274" y="440" width="68" height="7" class="f-paper"/><rect x="274" y="464" width="68" height="7" class="f-paper"/><rect x="274" y="488" width="68" height="7" class="f-paper"/><rect x="274" y="512" width="40" height="7" class="f-paper"/></g>
+<g class="a-pop" style="--d:0.96s"><rect x="386.5" y="412.5" width="99" height="127" rx="7" class="s-quiet" stroke-width="5" stroke-dasharray="12 9"/></g>
+<text x="536.0" y="462.0" font-size="32" class="muted">In every 4 ads,</text>
+<text x="536.0" y="510.0" font-size="36" class="semi">about 3</text>
+<rect x="0" y="606" width="660" height="2" class="f-ink"/>
+<text x="0.0" y="660.0" font-size="28" class="muted">All roles</text>
+<text x="300.0" y="660.0" font-size="32" class="muted">66.8% → 76.9%</text>
+<text x="0.0" y="712.0" font-size="28" class="semi">Test roles removed</text>
+<text x="300.0" y="712.0" font-size="32" class="semi">64.3% → 75.6%</text>
+<circle cx="1420" cy="34" r="10" class="f-paper" stroke="var(--ink)" stroke-width="3"/><text x="1440.0" y="44.0" font-size="26" class="muted">2024</text>
+<circle cx="1590" cy="34" r="12" class="f-ink"/><text x="1612.0" y="44.0" font-size="26" class="muted">2026</text>
+<line x1="1150.0" y1="78" x2="1150.0" y2="690" class="s-rule" stroke-width="1.5"/>
+<text x="1150.0" y="724.0" font-size="24" class="muted" text-anchor="middle">0%</text>
+<line x1="1275.0" y1="78" x2="1275.0" y2="690" class="s-rule" stroke-width="1.5"/>
+<text x="1275.0" y="724.0" font-size="24" class="muted" text-anchor="middle">25%</text>
+<line x1="1400.0" y1="78" x2="1400.0" y2="690" class="s-rule" stroke-width="1.5"/>
+<text x="1400.0" y="724.0" font-size="24" class="muted" text-anchor="middle">50%</text>
+<line x1="1525.0" y1="78" x2="1525.0" y2="690" class="s-rule" stroke-width="1.5"/>
+<text x="1525.0" y="724.0" font-size="24" class="muted" text-anchor="middle">75%</text>
+<line x1="1650.0" y1="78" x2="1650.0" y2="690" class="s-rule" stroke-width="1.5"/>
+<text x="1650.0" y="724.0" font-size="24" class="muted" text-anchor="middle">100%</text>
+<rect x="750" y="84" width="1010" height="68" class="f-wash"/>
+<text x="770.0" y="128.0" font-size="24" class="semi">Verification &amp; QA</text>
+<rect x="1471.7" y="114" width="56.2" height="8" class="f-ink a-wide" style="transform-origin:0 50%;--d:0.30s"/>
+<circle cx="1471.7" cy="118" r="10.5" class="f-paper" stroke="var(--ink)" stroke-width="3.5"/>
+<circle cx="1527.9" cy="118" r="15" class="f-ink a-shift" style="--dx:-56.2px;--d:0.30s"/>
+<text x="1557.9" y="129.0" font-size="32" class="semi">75.6%</text>
+<text x="770.0" y="204.0" font-size="24" class="muted">Performance &amp; technical depth</text>
+<rect x="1313.0" y="190" width="79.5" height="8" class="f-quiet a-wide" style="transform-origin:0 50%;--d:0.36s"/>
+<circle cx="1313.0" cy="194" r="10.5" class="f-paper" stroke="var(--muted)" stroke-width="3.5"/>
+<circle cx="1392.5" cy="194" r="12.5" class="f-mid a-shift" style="--dx:-79.5px;--d:0.36s"/>
+<text x="1422.5" y="205.0" font-size="28" class="muted">48.5%</text>
+<text x="770.0" y="280.0" font-size="24" class="muted">Documentation &amp; context</text>
+<rect x="1348.1" y="266" width="29.9" height="8" class="f-quiet a-wide" style="transform-origin:0 50%;--d:0.42s"/>
+<circle cx="1348.1" cy="270" r="10.5" class="f-paper" stroke="var(--muted)" stroke-width="3.5"/>
+<circle cx="1378.0" cy="270" r="12.5" class="f-mid a-shift" style="--dx:-29.9px;--d:0.42s"/>
+<text x="1408.0" y="281.0" font-size="28" class="muted">45.6%</text>
+<text x="770.0" y="356.0" font-size="24" class="muted">Dev process management</text>
+<rect x="1376.3" y="342" width="76.0" height="8" class="f-quiet a-wide" style="transform-origin:100% 50%;--d:0.48s"/>
+<circle cx="1452.3" cy="346" r="10.5" class="f-paper" stroke="var(--muted)" stroke-width="3.5"/>
+<circle cx="1376.3" cy="346" r="12.5" class="f-mid a-shift" style="--dx:76.0px;--d:0.48s"/>
+<text x="1482.3" y="357.0" font-size="28" class="muted">45.3%</text>
+<text x="770.0" y="432.0" font-size="24" class="muted">Mentorship</text>
+<rect x="1298.7" y="418" width="4.2" height="8" class="f-quiet a-wide" style="transform-origin:0 50%;--d:0.54s"/>
+<circle cx="1298.7" cy="422" r="10.5" class="f-paper" stroke="var(--muted)" stroke-width="3.5"/>
+<circle cx="1302.9" cy="422" r="12.5" class="f-mid a-shift" style="--dx:-4.2px;--d:0.54s"/>
+<text x="1332.9" y="433.0" font-size="28" class="muted">30.6%</text>
+<text x="770.0" y="508.0" font-size="24" class="muted">Specification &amp; orchestration</text>
+<rect x="1282.1" y="494" width="18.9" height="8" class="f-quiet a-wide" style="transform-origin:0 50%;--d:0.60s"/>
+<circle cx="1282.1" cy="498" r="10.5" class="f-paper" stroke="var(--muted)" stroke-width="3.5"/>
+<circle cx="1301.0" cy="498" r="12.5" class="f-mid a-shift" style="--dx:-18.9px;--d:0.60s"/>
+<text x="1331.0" y="509.0" font-size="28" class="muted">30.2%</text>
+<text x="770.0" y="584.0" font-size="24" class="muted">Legacy enterprise stack</text>
+<rect x="1205.2" y="570" width="53.3" height="8" class="f-quiet a-wide" style="transform-origin:100% 50%;--d:0.66s"/>
+<circle cx="1258.5" cy="574" r="10.5" class="f-paper" stroke="var(--muted)" stroke-width="3.5"/>
+<circle cx="1205.2" cy="574" r="12.5" class="f-mid a-shift" style="--dx:53.3px;--d:0.66s"/>
+<text x="1288.5" y="585.0" font-size="28" class="muted">11.0%</text>
+<text x="770.0" y="660.0" font-size="24" class="muted">People management</text>
+<rect x="1159.8" y="646" width="13.1" height="8" class="f-quiet a-wide" style="transform-origin:100% 50%;--d:0.72s"/>
+<circle cx="1172.9" cy="650" r="10.5" class="f-paper" stroke="var(--muted)" stroke-width="3.5"/>
+<circle cx="1159.8" cy="650" r="12.5" class="f-mid a-shift" style="--dx:13.1px;--d:0.72s"/>
+<text x="1202.9" y="661.0" font-size="28" class="muted">2.0%</text>
+</svg></figure>
+        <p class="source">Based on non-test ads with valid labels: 22,521 in 2024 and 33,238 in 2026. <a href="https://zenodo.org/records/20321172" target="_blank" rel="noopener noreferrer">Job posting data</a></p>
+      </section>
+
+      <section id="ai-work" class="slide" aria-labelledby="ai-title" hidden>
+        <p class="kicker"><b>Insight 2</b><span>Our hypothesis</span></p>
+        <h1 id="ai-title">AI drafts the code; engineers still review the change</h1>
+        <figure class="scene-wrap voice">
+          <div>
+            <blockquote id="ai-quote">Less time writing code, “more time babysitting the AI and reviewing what it is trying to do.”</blockquote>
+            <figcaption>One developer in DORA’s study of Google engineers</figcaption>
+          </div>
+          <svg class="scene" viewBox="0 0 760 720" role="img" aria-label="Illustration: a seesaw. The side for writing code gets lighter and rises; the side for watching the AI and reviewing its changes gets heavier and sinks.">
+<line x1="110" y1="642" x2="650" y2="642" class="s-ink" stroke-width="4"/>
+<polygon points="380,524 318,640 442,640" class="f-ink"/>
+<g class="a-tilt"><rect x="50" y="506" width="660" height="16" rx="3" class="f-ink"/><g><circle cx="140" cy="440" r="64" class="f-paper" stroke="var(--ink)" stroke-width="5"/><g class="a-untilt"><text x="140.0" y="436.0" font-size="28" class="semi" text-anchor="middle">Writing</text><text x="140.0" y="470.0" font-size="28" class="semi" text-anchor="middle">code</text></g></g><g><circle cx="604" cy="374" r="130" class="f-ink"/><g class="a-untilt"><text x="604.0" y="344.0" font-size="32" class="semi onink" text-anchor="middle">Watching AI,</text><text x="604.0" y="386.0" font-size="32" class="semi onink" text-anchor="middle">reviewing</text><text x="604.0" y="428.0" font-size="32" class="semi onink" text-anchor="middle">its changes</text></g></g></g>
+<g class="a-fade" style="--d:1.50s"><text x="165.0" y="292.0" font-size="32" class="muted" text-anchor="middle">↑ Less time</text><text x="628.0" y="262.0" font-size="34" class="semi" text-anchor="middle">↓ More time</text></g>
+<text x="380.0" y="690.0" font-size="22" class="muted" text-anchor="middle">Illustration. Direction follows the respondent’s account,</text>
+<text x="380.0" y="718.0" font-size="22" class="muted" text-anchor="middle">not measured durations.</text>
+</svg>
+        </figure>
+        <p class="source">The first clause is a paraphrase; the quoted part is the respondent’s wording. <a href="https://dora.dev/insights/balancing-ai-tensions/#1-the-push-and-pull-on-velocity" target="_blank" rel="noopener noreferrer">DORA research</a></p>
+      </section>
+
+      <section id="netflix" class="slide" aria-labelledby="netflix-title" hidden>
+        <p class="kicker"><b>Insight 2</b><span>Real case: the findDatasets query in Netflix’s internal Policy Engine</span></p>
+        <h1 id="netflix-title">Dropping a cross-zone hop made the same query faster</h1>
+        <figure class="scene-wrap"><svg class="scene" viewBox="0 0 1760 760" role="img" aria-label="Before the migration, the query reaches a coordinator node and is forwarded across availability zones to another node; average latency 26.72 ms. After moving to Aurora PostgreSQL it is read locally; average latency 6.51 ms.">
+<text x="0.0" y="186.0" font-size="62" class="serif">Before</text>
+<text x="0.0" y="234.0" font-size="26" class="muted">Self-managed</text><text x="0.0" y="268.0" font-size="26" class="muted">distributed database</text>
+<rect x="450" y="72" width="350" height="236" rx="18" class="s-quiet" stroke-width="3" stroke-dasharray="10 9"/><text x="470.0" y="108.0" font-size="24" class="muted">Availability Zone A</text>
+<rect x="880" y="72" width="350" height="236" rx="18" class="s-quiet" stroke-width="3" stroke-dasharray="10 9"/><text x="900.0" y="108.0" font-size="24" class="muted">Availability Zone B</text>
+<text x="346.0" y="154.0" font-size="26" class="muted" text-anchor="middle">Query sent</text>
+<line x1="366" y1="190" x2="502.0" y2="190" class="s-ink" stroke-width="4"/><polygon points="518.0,190 496.0,178 496.0,202" class="f-ink"/>
+<line x1="727.0" y1="190" x2="937.0" y2="190" class="s-ink" stroke-width="6" stroke-dasharray="14 10"/><polygon points="953.0,190 931.0,178 931.0,202" class="f-ink"/>
+<text x="842.0" y="166.0" font-size="26" class="semi" text-anchor="middle">Cross-zone hop</text>
+<circle cx="346" cy="190" r="13" class="f-ink a-run-before"/>
+<circle cx="346" cy="190" r="15" class="f-ink"/>
+<rect x="523.0" y="153.0" width="204" height="74" class="f-paper" stroke="var(--ink)" stroke-width="3"/><text x="625.0" y="201.0" font-size="27" text-anchor="middle">Coordinator</text>
+<g class="a-hit-before"><rect x="958.0" y="153.0" width="204" height="74" class="f-paper" stroke="var(--ink)" stroke-width="3"/><text x="1060.0" y="201.0" font-size="27" text-anchor="middle">Another node</text></g>
+<text x="1326" y="234" class="muted"><tspan class="num" font-size="190">26.72</tspan><tspan dx="14" font-size="32">ms</tspan></text>
+<rect x="1330" y="268" width="430.0" height="14" class="f-quiet a-wide" style="--d:0.40s"/>
+<text x="0.0" y="566.0" font-size="62" class="serif">After</text>
+<text x="0.0" y="614.0" font-size="26" class="muted">Aurora PostgreSQL</text>
+<rect x="450" y="452" width="350" height="236" rx="18" class="s-quiet" stroke-width="3" stroke-dasharray="10 9"/><text x="470.0" y="488.0" font-size="24" class="muted">Availability Zone A</text>
+<rect x="880" y="452" width="350" height="236" rx="18" class="s-rule" stroke-width="3" stroke-dasharray="10 9"/><text x="900.0" y="488.0" font-size="24" class="quiet">Availability Zone B</text>
+<text x="346.0" y="534.0" font-size="26" class="muted" text-anchor="middle">Query sent</text>
+<line x1="366" y1="570" x2="502.0" y2="570" class="s-ink" stroke-width="4"/><polygon points="518.0,570 496.0,558 496.0,582" class="f-ink"/>
+<text x="1055.0" y="579.0" font-size="26" class="quiet" text-anchor="middle">No longer used</text>
+<circle cx="346" cy="570" r="13" class="f-ink a-run-after"/>
+<circle cx="346" cy="570" r="15" class="f-ink"/>
+<g class="a-hit-after"><rect x="523.0" y="533.0" width="204" height="74" class="f-paper" stroke="var(--ink)" stroke-width="6"/><text x="625.0" y="581.0" font-size="27" class="semi" text-anchor="middle">Local read</text></g>
+<text x="1326" y="614" class=""><tspan class="num" font-size="190">6.51</tspan><tspan dx="14" font-size="32">ms</tspan></text>
+<rect x="1330" y="648" width="104.8" height="14" class="f-ink a-wide" style="--d:0.40s"/>
+<line x1="0" y1="380" x2="1760" y2="380" class="s-rule" stroke-width="2"/>
+</svg></figure>
+        <p class="source">Query path simplified from the case. Latency is the average for this API before and after migration; the dots’ speeds are drawn in proportion to the two latencies. <a href="https://aws.amazon.com/blogs/database/netflix-consolidates-relational-database-infrastructure-on-amazon-aurora-achieving-up-to-75-improved-performance/" target="_blank" rel="noopener noreferrer">Netflix and AWS write-up</a></p>
+      </section>
+
+      <section id="entry-level" class="slide opening with-foot" aria-labelledby="entry-title" hidden>
+        <p class="kicker"><b>Insight 3</b><span>Entry-level roles</span></p>
+        <h1 id="entry-title">AI is changing entry-level jobs:<br>who gets hired, and what<br>the work looks like</h1>
+        <p class="caption">Entry-level job postings from 2024 and 2026, compared</p>
+        <div class="mark mark-two"><svg viewBox="0 0 1760 190" aria-hidden="true"><line x1="0" y1="6" x2="800" y2="6" stroke="#fff" stroke-width="3" class="a-draw" style="--len:800;--d:0.30s"/><g class="a-fade" style="--d:0.70s"><text x="-4" y="178" font-size="190" class="num" style="fill:var(--spirit)">1</text><text x="130.0" y="100.0" font-size="54" class="serif">Hiring demand</text><text x="132.0" y="152.0" font-size="27" class="muted">Which roles newcomers are hired into</text></g><line x1="900" y1="6" x2="1700" y2="6" stroke="#fff" stroke-width="3" class="a-draw" style="--len:800;--d:0.65s"/><g class="a-fade" style="--d:1.05s"><text x="896" y="178" font-size="190" class="num" style="fill:var(--spirit)">2</text><text x="1030.0" y="100.0" font-size="54" class="serif">Daily work</text><text x="1032.0" y="152.0" font-size="27" class="muted">What the job involves and the skills it asks for</text></g></svg></div>
+      </section>
+
+      <section id="entry-roles" class="slide" aria-labelledby="entry-roles-title" hidden>
+        <p class="kicker"><b>Insight 3</b><span>Change 1: hiring demand, 17 entry-level role families</span></p>
+        <h1 id="entry-roles-title">Entry level: AI engineering gained the most share</h1>
+        <figure class="scene-wrap"><svg class="scene" viewBox="0 0 1760 760" role="img" aria-label="Change in share for 17 role families in entry-level ads. AI / LLM engineering up 10.1 percentage points, from 3.1% to 13.2%; ML engineering up 7.2; DevOps / platform up 5.7; backend / API nearly flat, 38.2% to 38.0%; data analytics down 3.4.">
+<text x="1760.0" y="30.0" font-size="26" class="muted" text-anchor="end">Change in share, 2026 minus 2024 (percentage points)</text>
+<rect x="20.8" y="136.2" width="62" height="383.8" class="f-ink a-up" style="--d:0.15s"/>
+<text x="51.8" y="558.0" font-size="21" class="semi" text-anchor="middle">AI / LLM</text>
+<text x="51.8" y="584.0" font-size="21" class="semi" text-anchor="middle">eng.</text>
+<g class="a-fade" style="--d:0.90s"><text x="18.8" y="118.2" font-size="124" class="num">+10.1</text><text x="272.8" y="74.2" font-size="30" class="semi">AI / LLM engineering</text><text x="272.8" y="114.2" font-size="30" class="muted">3.1% → 13.2%</text></g>
+<rect x="124.3" y="246.4" width="62" height="273.6" class="f-ink a-up" style="--d:0.19s"/>
+<text x="155.3" y="558.0" font-size="21" class="semi" text-anchor="middle">ML</text>
+<text x="155.3" y="584.0" font-size="21" class="semi" text-anchor="middle">eng.</text>
+<g class="a-fade" style="--d:0.74s"><text x="155.3" y="234.4" font-size="58" class="num" text-anchor="middle">+7.2</text></g>
+<rect x="227.8" y="303.4" width="62" height="216.6" class="f-mid a-up" style="--d:0.23s"/>
+<text x="258.8" y="558.0" font-size="21" class="semi" text-anchor="middle">DevOps /</text>
+<text x="258.8" y="584.0" font-size="21" class="semi" text-anchor="middle">platform</text>
+<g class="a-fade" style="--d:0.78s"><text x="258.8" y="291.4" font-size="46" class="num" text-anchor="middle">+5.7</text></g>
+<rect x="331.4" y="436.4" width="62" height="83.6" class="f-quiet a-up" style="--d:0.27s"/>
+<text x="362.4" y="558.0" font-size="21" class="muted" text-anchor="middle">Data</text>
+<text x="362.4" y="584.0" font-size="21" class="muted" text-anchor="middle">eng.</text>
+<g class="a-fade" style="--d:0.82s"><text x="362.4" y="424.4" font-size="34" class="num muted" text-anchor="middle">+2.2</text></g>
+<rect x="434.9" y="466.8" width="62" height="53.2" class="f-quiet a-up" style="--d:0.31s"/>
+<text x="465.9" y="558.0" font-size="21" class="muted" text-anchor="middle">Security</text>
+<g class="a-fade" style="--d:0.86s"><text x="465.9" y="454.8" font-size="34" class="num muted" text-anchor="middle">+1.4</text></g>
+<rect x="538.4" y="470.6" width="62" height="49.4" class="f-quiet a-up" style="--d:0.35s"/>
+<text x="569.4" y="558.0" font-size="21" class="muted" text-anchor="middle">Research</text>
+<g class="a-fade" style="--d:0.90s"><text x="569.4" y="458.6" font-size="34" class="num muted" text-anchor="middle">+1.3</text></g>
+<rect x="641.9" y="516.0" width="62" height="4.0" class="f-quiet a-up" style="--d:0.39s"/>
+<text x="672.9" y="558.0" font-size="21" class="muted" text-anchor="middle">Solutions</text>
+<text x="672.9" y="584.0" font-size="21" class="muted" text-anchor="middle">&amp; field</text>
+<g class="a-fade" style="--d:0.94s"><text x="672.9" y="504.0" font-size="34" class="num muted" text-anchor="middle">+0.1</text></g>
+<rect x="745.5" y="517" width="62" height="6" class="f-quiet"/>
+<text x="776.5" y="558.0" font-size="21" class="muted" text-anchor="middle">Eng.</text>
+<text x="776.5" y="584.0" font-size="21" class="muted" text-anchor="middle">mgmt.</text>
+<text x="776.5" y="506.0" font-size="34" class="num muted" text-anchor="middle">0.0</text>
+<rect x="849.0" y="517" width="62" height="6" class="f-quiet"/>
+<text x="880.0" y="558.0" font-size="21" class="muted" text-anchor="middle">Embedded</text>
+<text x="880.0" y="506.0" font-size="34" class="num muted" text-anchor="middle">0.0</text>
+<rect x="952.5" y="520" width="62" height="4.0" class="f-mid a-down" style="--d:0.51s"/>
+<text x="983.5" y="504.0" font-size="21" class="semi" text-anchor="middle">/ API</text>
+<text x="983.5" y="478.0" font-size="21" class="semi" text-anchor="middle">Backend</text>
+<g class="a-fade" style="--d:1.06s"><text x="983.5" y="560.0" font-size="40" class="num" text-anchor="middle">−0.1</text></g>
+<text x="983.5" y="444.0" font-size="22" class="muted" text-anchor="middle">38.2% → 38.0%</text>
+<rect x="1056.1" y="520" width="62" height="19.0" class="f-quiet a-down" style="--d:0.55s"/>
+<text x="1087.1" y="504.0" font-size="21" class="muted" text-anchor="middle">Mobile</text>
+<g class="a-fade" style="--d:1.10s"><text x="1087.1" y="575.0" font-size="34" class="num muted" text-anchor="middle">−0.5</text></g>
+<rect x="1159.6" y="520" width="62" height="30.4" class="f-quiet a-down" style="--d:0.59s"/>
+<text x="1190.6" y="504.0" font-size="21" class="muted" text-anchor="middle">/ web</text>
+<text x="1190.6" y="478.0" font-size="21" class="muted" text-anchor="middle">Frontend</text>
+<g class="a-fade" style="--d:1.14s"><text x="1190.6" y="586.4" font-size="34" class="num muted" text-anchor="middle">−0.8</text></g>
+<rect x="1263.1" y="520" width="62" height="38.0" class="f-quiet a-down" style="--d:0.63s"/>
+<text x="1294.1" y="504.0" font-size="21" class="muted" text-anchor="middle">specialist</text>
+<text x="1294.1" y="478.0" font-size="21" class="muted" text-anchor="middle">Legacy</text>
+<g class="a-fade" style="--d:1.18s"><text x="1294.1" y="594.0" font-size="34" class="num muted" text-anchor="middle">−1.0</text></g>
+<rect x="1366.6" y="520" width="62" height="53.2" class="f-quiet a-down" style="--d:0.67s"/>
+<text x="1397.6" y="504.0" font-size="21" class="muted" text-anchor="middle">ops</text>
+<text x="1397.6" y="478.0" font-size="21" class="muted" text-anchor="middle">Infra /</text>
+<g class="a-fade" style="--d:1.22s"><text x="1397.6" y="609.2" font-size="34" class="num muted" text-anchor="middle">−1.4</text></g>
+<rect x="1470.2" y="520" width="62" height="64.6" class="f-quiet a-down" style="--d:0.71s"/>
+<text x="1501.2" y="504.0" font-size="21" class="muted" text-anchor="middle">test</text>
+<text x="1501.2" y="478.0" font-size="21" class="muted" text-anchor="middle">QA /</text>
+<g class="a-fade" style="--d:1.26s"><text x="1501.2" y="620.6" font-size="34" class="num muted" text-anchor="middle">−1.7</text></g>
+<rect x="1573.7" y="520" width="62" height="79.8" class="f-quiet a-down" style="--d:0.75s"/>
+<text x="1604.7" y="504.0" font-size="21" class="muted" text-anchor="middle">SWE</text>
+<text x="1604.7" y="478.0" font-size="21" class="muted" text-anchor="middle">General</text>
+<g class="a-fade" style="--d:1.30s"><text x="1604.7" y="635.8" font-size="34" class="num muted" text-anchor="middle">−2.1</text></g>
+<rect x="1677.2" y="520" width="62" height="129.2" class="f-quiet a-down" style="--d:0.79s"/>
+<text x="1708.2" y="504.0" font-size="21" class="muted" text-anchor="middle">analytics</text>
+<text x="1708.2" y="478.0" font-size="21" class="muted" text-anchor="middle">Data</text>
+<g class="a-fade" style="--d:1.34s"><text x="1708.2" y="685.2" font-size="34" class="num muted" text-anchor="middle">−3.4</text></g>
+<rect x="0" y="518.5" width="1760" height="3" class="f-ink"/>
+</svg></figure>
+        <p class="source">Entry-level ads with valid labels: 448 in 2024 and 1,628 in 2026. One ad can carry more than one role label.</p>
+      </section>
+
+      <section id="entry-tools" class="slide" aria-labelledby="entry-tools-title" hidden>
+        <p class="kicker"><b>Insight 3</b><span>Change 2: daily work, starting with what the job involves</span></p>
+        <h1 id="entry-tools-title">Job ads mention AI-assisted development more often</h1>
+        <figure class="scene-wrap"><svg class="scene" viewBox="0 0 1760 760" role="img" aria-label="Each dot is one entry-level job ad. In 2024, 1 of 452 ads mentions an AI coding assistant or AI-assisted development, 0.2%. In 2026, 88 of 1,631 do, 5.4%, roughly 1 in 20.">
+<text x="0.0" y="34.0" font-size="34" class="semi muted">2024</text>
+<text x="-4.0" y="248.0" font-size="190" class="num muted">0.2%</text>
+<text x="0.0" y="300.0" font-size="28" class="muted">1 of 452 ads</text>
+<text x="440.0" y="34.0" font-size="34" class="semi">2026</text>
+<g class="a-fade" style="--d:0.30s"><text x="435.0" y="248.0" font-size="236" class="num">5.4%</text></g>
+<text x="440.0" y="300.0" font-size="28" class="semi">88 of 1,631 ads, roughly 1 in 20</text>
+<circle cx="1322" cy="34" r="7.6" class="f-ink"/><text x="1340.0" y="44.0" font-size="26">Mentions an AI coding assistant</text><text x="1340.0" y="78.0" font-size="26">or AI-assisted development</text>
+<circle cx="1322" cy="116" r="4.4" class="f-quiet"/><text x="1340.0" y="126.0" font-size="26" class="muted">Other entry-level ads</text>
+<text x="1760.0" y="300.0" font-size="26" class="muted" text-anchor="end">Example ad wording: “AI-assisted development tools”</text>
+<g class="f-quiet"><circle cx="8.8" cy="344.8" r="4.4"/><circle cx="8.8" cy="362.4" r="4.4"/><circle cx="8.8" cy="380.0" r="4.4"/><circle cx="8.8" cy="397.6" r="4.4"/><circle cx="8.8" cy="415.2" r="4.4"/><circle cx="8.8" cy="432.8" r="4.4"/><circle cx="8.8" cy="450.4" r="4.4"/><circle cx="8.8" cy="468.0" r="4.4"/><circle cx="8.8" cy="485.6" r="4.4"/><circle cx="8.8" cy="503.2" r="4.4"/><circle cx="8.8" cy="520.8" r="4.4"/><circle cx="8.8" cy="538.4" r="4.4"/><circle cx="8.8" cy="556.0" r="4.4"/><circle cx="8.8" cy="573.6" r="4.4"/><circle cx="8.8" cy="591.2" r="4.4"/><circle cx="8.8" cy="608.8" r="4.4"/><circle cx="8.8" cy="626.4" r="4.4"/><circle cx="8.8" cy="644.0" r="4.4"/><circle cx="8.8" cy="661.6" r="4.4"/><circle cx="8.8" cy="679.2" r="4.4"/><circle cx="8.8" cy="696.8" r="4.4"/><circle cx="8.8" cy="714.4" r="4.4"/><circle cx="26.4" cy="344.8" r="4.4"/><circle cx="26.4" cy="362.4" r="4.4"/><circle cx="26.4" cy="380.0" r="4.4"/><circle cx="26.4" cy="397.6" r="4.4"/><circle cx="26.4" cy="415.2" r="4.4"/><circle cx="26.4" cy="432.8" r="4.4"/><circle cx="26.4" cy="450.4" r="4.4"/><circle cx="26.4" cy="468.0" r="4.4"/><circle cx="26.4" cy="485.6" r="4.4"/><circle cx="26.4" cy="503.2" r="4.4"/><circle cx="26.4" cy="520.8" r="4.4"/><circle cx="26.4" cy="538.4" r="4.4"/><circle cx="26.4" cy="556.0" r="4.4"/><circle cx="26.4" cy="573.6" r="4.4"/><circle cx="26.4" cy="591.2" r="4.4"/><circle cx="26.4" cy="608.8" r="4.4"/><circle cx="26.4" cy="626.4" r="4.4"/><circle cx="26.4" cy="644.0" r="4.4"/><circle cx="26.4" cy="661.6" r="4.4"/><circle cx="26.4" cy="679.2" r="4.4"/><circle cx="26.4" cy="696.8" r="4.4"/><circle cx="26.4" cy="714.4" r="4.4"/><circle cx="44.0" cy="344.8" r="4.4"/><circle cx="44.0" cy="362.4" r="4.4"/><circle cx="44.0" cy="380.0" r="4.4"/><circle cx="44.0" cy="397.6" r="4.4"/><circle cx="44.0" cy="415.2" r="4.4"/><circle cx="44.0" cy="432.8" r="4.4"/><circle cx="44.0" cy="450.4" r="4.4"/><circle cx="44.0" cy="468.0" r="4.4"/><circle cx="44.0" cy="485.6" r="4.4"/><circle cx="44.0" cy="503.2" r="4.4"/><circle cx="44.0" cy="520.8" r="4.4"/><circle cx="44.0" cy="538.4" r="4.4"/><circle cx="44.0" cy="556.0" r="4.4"/><circle cx="44.0" cy="573.6" r="4.4"/><circle cx="44.0" cy="591.2" r="4.4"/><circle cx="44.0" cy="608.8" r="4.4"/><circle cx="44.0" cy="626.4" r="4.4"/><circle cx="44.0" cy="644.0" r="4.4"/><circle cx="44.0" cy="661.6" r="4.4"/><circle cx="44.0" cy="679.2" r="4.4"/><circle cx="44.0" cy="696.8" r="4.4"/><circle cx="44.0" cy="714.4" r="4.4"/><circle cx="61.6" cy="344.8" r="4.4"/><circle cx="61.6" cy="362.4" r="4.4"/><circle cx="61.6" cy="380.0" r="4.4"/><circle cx="61.6" cy="397.6" r="4.4"/><circle cx="61.6" cy="415.2" r="4.4"/><circle cx="61.6" cy="432.8" r="4.4"/><circle cx="61.6" cy="450.4" r="4.4"/><circle cx="61.6" cy="468.0" r="4.4"/><circle cx="61.6" cy="485.6" r="4.4"/><circle cx="61.6" cy="503.2" r="4.4"/><circle cx="61.6" cy="520.8" r="4.4"/><circle cx="61.6" cy="538.4" r="4.4"/><circle cx="61.6" cy="556.0" r="4.4"/><circle cx="61.6" cy="573.6" r="4.4"/><circle cx="61.6" cy="591.2" r="4.4"/><circle cx="61.6" cy="608.8" r="4.4"/><circle cx="61.6" cy="626.4" r="4.4"/><circle cx="61.6" cy="644.0" r="4.4"/><circle cx="61.6" cy="661.6" r="4.4"/><circle cx="61.6" cy="679.2" r="4.4"/><circle cx="61.6" cy="696.8" r="4.4"/><circle cx="61.6" cy="714.4" r="4.4"/><circle cx="79.2" cy="344.8" r="4.4"/><circle cx="79.2" cy="362.4" r="4.4"/><circle cx="79.2" cy="380.0" r="4.4"/><circle cx="79.2" cy="397.6" r="4.4"/><circle cx="79.2" cy="415.2" r="4.4"/><circle cx="79.2" cy="432.8" r="4.4"/><circle cx="79.2" cy="450.4" r="4.4"/><circle cx="79.2" cy="468.0" r="4.4"/><circle cx="79.2" cy="485.6" r="4.4"/><circle cx="79.2" cy="503.2" r="4.4"/><circle cx="79.2" cy="520.8" r="4.4"/><circle cx="79.2" cy="538.4" r="4.4"/><circle cx="79.2" cy="556.0" r="4.4"/><circle cx="79.2" cy="573.6" r="4.4"/><circle cx="79.2" cy="591.2" r="4.4"/><circle cx="79.2" cy="608.8" r="4.4"/><circle cx="79.2" cy="626.4" r="4.4"/><circle cx="79.2" cy="644.0" r="4.4"/><circle cx="79.2" cy="661.6" r="4.4"/><circle cx="79.2" cy="679.2" r="4.4"/><circle cx="79.2" cy="696.8" r="4.4"/><circle cx="79.2" cy="714.4" r="4.4"/><circle cx="96.8" cy="344.8" r="4.4"/><circle cx="96.8" cy="362.4" r="4.4"/><circle cx="96.8" cy="380.0" r="4.4"/><circle cx="96.8" cy="397.6" r="4.4"/><circle cx="96.8" cy="415.2" r="4.4"/><circle cx="96.8" cy="432.8" r="4.4"/><circle cx="96.8" cy="450.4" r="4.4"/><circle cx="96.8" cy="468.0" r="4.4"/><circle cx="96.8" cy="485.6" r="4.4"/><circle cx="96.8" cy="503.2" r="4.4"/><circle cx="96.8" cy="520.8" r="4.4"/><circle cx="96.8" cy="538.4" r="4.4"/><circle cx="96.8" cy="556.0" r="4.4"/><circle cx="96.8" cy="573.6" r="4.4"/><circle cx="96.8" cy="591.2" r="4.4"/><circle cx="96.8" cy="608.8" r="4.4"/><circle cx="96.8" cy="626.4" r="4.4"/><circle cx="96.8" cy="644.0" r="4.4"/><circle cx="96.8" cy="661.6" r="4.4"/><circle cx="96.8" cy="679.2" r="4.4"/><circle cx="96.8" cy="696.8" r="4.4"/><circle cx="96.8" cy="714.4" r="4.4"/><circle cx="114.4" cy="344.8" r="4.4"/><circle cx="114.4" cy="362.4" r="4.4"/><circle cx="114.4" cy="380.0" r="4.4"/><circle cx="114.4" cy="397.6" r="4.4"/><circle cx="114.4" cy="415.2" r="4.4"/><circle cx="114.4" cy="432.8" r="4.4"/><circle cx="114.4" cy="450.4" r="4.4"/><circle cx="114.4" cy="468.0" r="4.4"/><circle cx="114.4" cy="485.6" r="4.4"/><circle cx="114.4" cy="503.2" r="4.4"/><circle cx="114.4" cy="520.8" r="4.4"/><circle cx="114.4" cy="538.4" r="4.4"/><circle cx="114.4" cy="556.0" r="4.4"/><circle cx="114.4" cy="573.6" r="4.4"/><circle cx="114.4" cy="591.2" r="4.4"/><circle cx="114.4" cy="608.8" r="4.4"/><circle cx="114.4" cy="626.4" r="4.4"/><circle cx="114.4" cy="644.0" r="4.4"/><circle cx="114.4" cy="661.6" r="4.4"/><circle cx="114.4" cy="679.2" r="4.4"/><circle cx="114.4" cy="696.8" r="4.4"/><circle cx="114.4" cy="714.4" r="4.4"/><circle cx="132.0" cy="344.8" r="4.4"/><circle cx="132.0" cy="362.4" r="4.4"/><circle cx="132.0" cy="380.0" r="4.4"/><circle cx="132.0" cy="397.6" r="4.4"/><circle cx="132.0" cy="415.2" r="4.4"/><circle cx="132.0" cy="432.8" r="4.4"/><circle cx="132.0" cy="450.4" r="4.4"/><circle cx="132.0" cy="468.0" r="4.4"/><circle cx="132.0" cy="485.6" r="4.4"/><circle cx="132.0" cy="503.2" r="4.4"/><circle cx="132.0" cy="520.8" r="4.4"/><circle cx="132.0" cy="538.4" r="4.4"/><circle cx="132.0" cy="556.0" r="4.4"/><circle cx="132.0" cy="573.6" r="4.4"/><circle cx="132.0" cy="591.2" r="4.4"/><circle cx="132.0" cy="608.8" r="4.4"/><circle cx="132.0" cy="626.4" r="4.4"/><circle cx="132.0" cy="644.0" r="4.4"/><circle cx="132.0" cy="661.6" r="4.4"/><circle cx="132.0" cy="679.2" r="4.4"/><circle cx="132.0" cy="696.8" r="4.4"/><circle cx="132.0" cy="714.4" r="4.4"/><circle cx="149.6" cy="344.8" r="4.4"/><circle cx="149.6" cy="362.4" r="4.4"/><circle cx="149.6" cy="380.0" r="4.4"/><circle cx="149.6" cy="397.6" r="4.4"/><circle cx="149.6" cy="415.2" r="4.4"/><circle cx="149.6" cy="432.8" r="4.4"/><circle cx="149.6" cy="450.4" r="4.4"/><circle cx="149.6" cy="468.0" r="4.4"/><circle cx="149.6" cy="485.6" r="4.4"/><circle cx="149.6" cy="520.8" r="4.4"/><circle cx="149.6" cy="538.4" r="4.4"/><circle cx="149.6" cy="556.0" r="4.4"/><circle cx="149.6" cy="573.6" r="4.4"/><circle cx="149.6" cy="591.2" r="4.4"/><circle cx="149.6" cy="608.8" r="4.4"/><circle cx="149.6" cy="626.4" r="4.4"/><circle cx="149.6" cy="644.0" r="4.4"/><circle cx="149.6" cy="661.6" r="4.4"/><circle cx="149.6" cy="679.2" r="4.4"/><circle cx="149.6" cy="696.8" r="4.4"/><circle cx="149.6" cy="714.4" r="4.4"/><circle cx="167.2" cy="344.8" r="4.4"/><circle cx="167.2" cy="362.4" r="4.4"/><circle cx="167.2" cy="380.0" r="4.4"/><circle cx="167.2" cy="397.6" r="4.4"/><circle cx="167.2" cy="415.2" r="4.4"/><circle cx="167.2" cy="432.8" r="4.4"/><circle cx="167.2" cy="450.4" r="4.4"/><circle cx="167.2" cy="468.0" r="4.4"/><circle cx="167.2" cy="485.6" r="4.4"/><circle cx="167.2" cy="503.2" r="4.4"/><circle cx="167.2" cy="520.8" r="4.4"/><circle cx="167.2" cy="538.4" r="4.4"/><circle cx="167.2" cy="556.0" r="4.4"/><circle cx="167.2" cy="573.6" r="4.4"/><circle cx="167.2" cy="591.2" r="4.4"/><circle cx="167.2" cy="608.8" r="4.4"/><circle cx="167.2" cy="626.4" r="4.4"/><circle cx="167.2" cy="644.0" r="4.4"/><circle cx="167.2" cy="661.6" r="4.4"/><circle cx="167.2" cy="679.2" r="4.4"/><circle cx="167.2" cy="696.8" r="4.4"/><circle cx="167.2" cy="714.4" r="4.4"/><circle cx="184.8" cy="344.8" r="4.4"/><circle cx="184.8" cy="362.4" r="4.4"/><circle cx="184.8" cy="380.0" r="4.4"/><circle cx="184.8" cy="397.6" r="4.4"/><circle cx="184.8" cy="415.2" r="4.4"/><circle cx="184.8" cy="432.8" r="4.4"/><circle cx="184.8" cy="450.4" r="4.4"/><circle cx="184.8" cy="468.0" r="4.4"/><circle cx="184.8" cy="485.6" r="4.4"/><circle cx="184.8" cy="503.2" r="4.4"/><circle cx="184.8" cy="520.8" r="4.4"/><circle cx="184.8" cy="538.4" r="4.4"/><circle cx="184.8" cy="556.0" r="4.4"/><circle cx="184.8" cy="573.6" r="4.4"/><circle cx="184.8" cy="591.2" r="4.4"/><circle cx="184.8" cy="608.8" r="4.4"/><circle cx="184.8" cy="626.4" r="4.4"/><circle cx="184.8" cy="644.0" r="4.4"/><circle cx="184.8" cy="661.6" r="4.4"/><circle cx="184.8" cy="679.2" r="4.4"/><circle cx="184.8" cy="696.8" r="4.4"/><circle cx="184.8" cy="714.4" r="4.4"/><circle cx="202.4" cy="344.8" r="4.4"/><circle cx="202.4" cy="362.4" r="4.4"/><circle cx="202.4" cy="380.0" r="4.4"/><circle cx="202.4" cy="397.6" r="4.4"/><circle cx="202.4" cy="415.2" r="4.4"/><circle cx="202.4" cy="432.8" r="4.4"/><circle cx="202.4" cy="450.4" r="4.4"/><circle cx="202.4" cy="468.0" r="4.4"/><circle cx="202.4" cy="485.6" r="4.4"/><circle cx="202.4" cy="503.2" r="4.4"/><circle cx="202.4" cy="520.8" r="4.4"/><circle cx="202.4" cy="538.4" r="4.4"/><circle cx="202.4" cy="556.0" r="4.4"/><circle cx="202.4" cy="573.6" r="4.4"/><circle cx="202.4" cy="591.2" r="4.4"/><circle cx="202.4" cy="608.8" r="4.4"/><circle cx="202.4" cy="626.4" r="4.4"/><circle cx="202.4" cy="644.0" r="4.4"/><circle cx="202.4" cy="661.6" r="4.4"/><circle cx="202.4" cy="679.2" r="4.4"/><circle cx="202.4" cy="696.8" r="4.4"/><circle cx="202.4" cy="714.4" r="4.4"/><circle cx="220.0" cy="344.8" r="4.4"/><circle cx="220.0" cy="362.4" r="4.4"/><circle cx="220.0" cy="380.0" r="4.4"/><circle cx="220.0" cy="397.6" r="4.4"/><circle cx="220.0" cy="415.2" r="4.4"/><circle cx="220.0" cy="432.8" r="4.4"/><circle cx="220.0" cy="450.4" r="4.4"/><circle cx="220.0" cy="468.0" r="4.4"/><circle cx="220.0" cy="485.6" r="4.4"/><circle cx="220.0" cy="503.2" r="4.4"/><circle cx="220.0" cy="520.8" r="4.4"/><circle cx="220.0" cy="538.4" r="4.4"/><circle cx="220.0" cy="556.0" r="4.4"/><circle cx="220.0" cy="573.6" r="4.4"/><circle cx="220.0" cy="591.2" r="4.4"/><circle cx="220.0" cy="608.8" r="4.4"/><circle cx="220.0" cy="626.4" r="4.4"/><circle cx="220.0" cy="644.0" r="4.4"/><circle cx="220.0" cy="661.6" r="4.4"/><circle cx="220.0" cy="679.2" r="4.4"/><circle cx="220.0" cy="696.8" r="4.4"/><circle cx="220.0" cy="714.4" r="4.4"/><circle cx="237.6" cy="344.8" r="4.4"/><circle cx="237.6" cy="362.4" r="4.4"/><circle cx="237.6" cy="380.0" r="4.4"/><circle cx="237.6" cy="397.6" r="4.4"/><circle cx="237.6" cy="415.2" r="4.4"/><circle cx="237.6" cy="432.8" r="4.4"/><circle cx="237.6" cy="450.4" r="4.4"/><circle cx="237.6" cy="468.0" r="4.4"/><circle cx="237.6" cy="485.6" r="4.4"/><circle cx="237.6" cy="503.2" r="4.4"/><circle cx="237.6" cy="520.8" r="4.4"/><circle cx="237.6" cy="538.4" r="4.4"/><circle cx="237.6" cy="556.0" r="4.4"/><circle cx="237.6" cy="573.6" r="4.4"/><circle cx="237.6" cy="591.2" r="4.4"/><circle cx="237.6" cy="608.8" r="4.4"/><circle cx="237.6" cy="626.4" r="4.4"/><circle cx="237.6" cy="644.0" r="4.4"/><circle cx="237.6" cy="661.6" r="4.4"/><circle cx="237.6" cy="679.2" r="4.4"/><circle cx="237.6" cy="696.8" r="4.4"/><circle cx="237.6" cy="714.4" r="4.4"/><circle cx="255.2" cy="344.8" r="4.4"/><circle cx="255.2" cy="362.4" r="4.4"/><circle cx="255.2" cy="380.0" r="4.4"/><circle cx="255.2" cy="397.6" r="4.4"/><circle cx="255.2" cy="415.2" r="4.4"/><circle cx="255.2" cy="432.8" r="4.4"/><circle cx="255.2" cy="450.4" r="4.4"/><circle cx="255.2" cy="468.0" r="4.4"/><circle cx="255.2" cy="485.6" r="4.4"/><circle cx="255.2" cy="503.2" r="4.4"/><circle cx="255.2" cy="520.8" r="4.4"/><circle cx="255.2" cy="538.4" r="4.4"/><circle cx="255.2" cy="556.0" r="4.4"/><circle cx="255.2" cy="573.6" r="4.4"/><circle cx="255.2" cy="591.2" r="4.4"/><circle cx="255.2" cy="608.8" r="4.4"/><circle cx="255.2" cy="626.4" r="4.4"/><circle cx="255.2" cy="644.0" r="4.4"/><circle cx="255.2" cy="661.6" r="4.4"/><circle cx="255.2" cy="679.2" r="4.4"/><circle cx="255.2" cy="696.8" r="4.4"/><circle cx="255.2" cy="714.4" r="4.4"/><circle cx="272.8" cy="344.8" r="4.4"/><circle cx="272.8" cy="362.4" r="4.4"/><circle cx="272.8" cy="380.0" r="4.4"/><circle cx="272.8" cy="397.6" r="4.4"/><circle cx="272.8" cy="415.2" r="4.4"/><circle cx="272.8" cy="432.8" r="4.4"/><circle cx="272.8" cy="450.4" r="4.4"/><circle cx="272.8" cy="468.0" r="4.4"/><circle cx="272.8" cy="485.6" r="4.4"/><circle cx="272.8" cy="503.2" r="4.4"/><circle cx="272.8" cy="520.8" r="4.4"/><circle cx="272.8" cy="538.4" r="4.4"/><circle cx="272.8" cy="556.0" r="4.4"/><circle cx="272.8" cy="573.6" r="4.4"/><circle cx="272.8" cy="591.2" r="4.4"/><circle cx="272.8" cy="608.8" r="4.4"/><circle cx="272.8" cy="626.4" r="4.4"/><circle cx="272.8" cy="644.0" r="4.4"/><circle cx="272.8" cy="661.6" r="4.4"/><circle cx="272.8" cy="679.2" r="4.4"/><circle cx="272.8" cy="696.8" r="4.4"/><circle cx="272.8" cy="714.4" r="4.4"/><circle cx="290.4" cy="344.8" r="4.4"/><circle cx="290.4" cy="362.4" r="4.4"/><circle cx="290.4" cy="380.0" r="4.4"/><circle cx="290.4" cy="397.6" r="4.4"/><circle cx="290.4" cy="415.2" r="4.4"/><circle cx="290.4" cy="432.8" r="4.4"/><circle cx="290.4" cy="450.4" r="4.4"/><circle cx="290.4" cy="468.0" r="4.4"/><circle cx="290.4" cy="485.6" r="4.4"/><circle cx="290.4" cy="503.2" r="4.4"/><circle cx="290.4" cy="520.8" r="4.4"/><circle cx="290.4" cy="538.4" r="4.4"/><circle cx="290.4" cy="556.0" r="4.4"/><circle cx="290.4" cy="573.6" r="4.4"/><circle cx="290.4" cy="591.2" r="4.4"/><circle cx="290.4" cy="608.8" r="4.4"/><circle cx="290.4" cy="626.4" r="4.4"/><circle cx="290.4" cy="644.0" r="4.4"/><circle cx="290.4" cy="661.6" r="4.4"/><circle cx="290.4" cy="679.2" r="4.4"/><circle cx="290.4" cy="696.8" r="4.4"/><circle cx="290.4" cy="714.4" r="4.4"/><circle cx="308.0" cy="344.8" r="4.4"/><circle cx="308.0" cy="362.4" r="4.4"/><circle cx="308.0" cy="380.0" r="4.4"/><circle cx="308.0" cy="397.6" r="4.4"/><circle cx="308.0" cy="415.2" r="4.4"/><circle cx="308.0" cy="432.8" r="4.4"/><circle cx="308.0" cy="450.4" r="4.4"/><circle cx="308.0" cy="468.0" r="4.4"/><circle cx="308.0" cy="485.6" r="4.4"/><circle cx="308.0" cy="503.2" r="4.4"/><circle cx="308.0" cy="520.8" r="4.4"/><circle cx="308.0" cy="538.4" r="4.4"/><circle cx="308.0" cy="556.0" r="4.4"/><circle cx="308.0" cy="573.6" r="4.4"/><circle cx="308.0" cy="591.2" r="4.4"/><circle cx="308.0" cy="608.8" r="4.4"/><circle cx="308.0" cy="626.4" r="4.4"/><circle cx="308.0" cy="644.0" r="4.4"/><circle cx="308.0" cy="661.6" r="4.4"/><circle cx="308.0" cy="679.2" r="4.4"/><circle cx="308.0" cy="696.8" r="4.4"/><circle cx="308.0" cy="714.4" r="4.4"/><circle cx="325.6" cy="344.8" r="4.4"/><circle cx="325.6" cy="362.4" r="4.4"/><circle cx="325.6" cy="380.0" r="4.4"/><circle cx="325.6" cy="397.6" r="4.4"/><circle cx="325.6" cy="415.2" r="4.4"/><circle cx="325.6" cy="432.8" r="4.4"/><circle cx="325.6" cy="450.4" r="4.4"/><circle cx="325.6" cy="468.0" r="4.4"/><circle cx="325.6" cy="485.6" r="4.4"/><circle cx="325.6" cy="503.2" r="4.4"/><circle cx="325.6" cy="520.8" r="4.4"/><circle cx="325.6" cy="538.4" r="4.4"/><circle cx="325.6" cy="556.0" r="4.4"/><circle cx="325.6" cy="573.6" r="4.4"/><circle cx="325.6" cy="591.2" r="4.4"/><circle cx="325.6" cy="608.8" r="4.4"/><circle cx="325.6" cy="626.4" r="4.4"/><circle cx="325.6" cy="644.0" r="4.4"/><circle cx="325.6" cy="661.6" r="4.4"/><circle cx="325.6" cy="679.2" r="4.4"/><circle cx="325.6" cy="696.8" r="4.4"/><circle cx="325.6" cy="714.4" r="4.4"/><circle cx="343.2" cy="344.8" r="4.4"/><circle cx="343.2" cy="362.4" r="4.4"/><circle cx="343.2" cy="380.0" r="4.4"/><circle cx="343.2" cy="397.6" r="4.4"/><circle cx="343.2" cy="415.2" r="4.4"/><circle cx="343.2" cy="432.8" r="4.4"/><circle cx="343.2" cy="450.4" r="4.4"/><circle cx="343.2" cy="468.0" r="4.4"/><circle cx="343.2" cy="485.6" r="4.4"/><circle cx="343.2" cy="503.2" r="4.4"/><circle cx="343.2" cy="520.8" r="4.4"/><circle cx="343.2" cy="538.4" r="4.4"/><circle cx="343.2" cy="556.0" r="4.4"/><circle cx="343.2" cy="573.6" r="4.4"/><circle cx="343.2" cy="591.2" r="4.4"/><circle cx="343.2" cy="608.8" r="4.4"/><circle cx="343.2" cy="626.4" r="4.4"/><circle cx="343.2" cy="644.0" r="4.4"/><circle cx="343.2" cy="661.6" r="4.4"/><circle cx="343.2" cy="679.2" r="4.4"/><circle cx="343.2" cy="696.8" r="4.4"/><circle cx="343.2" cy="714.4" r="4.4"/><circle cx="360.8" cy="344.8" r="4.4"/><circle cx="360.8" cy="362.4" r="4.4"/><circle cx="360.8" cy="380.0" r="4.4"/><circle cx="360.8" cy="397.6" r="4.4"/><circle cx="360.8" cy="415.2" r="4.4"/><circle cx="360.8" cy="432.8" r="4.4"/><circle cx="360.8" cy="450.4" r="4.4"/><circle cx="360.8" cy="468.0" r="4.4"/><circle cx="360.8" cy="485.6" r="4.4"/><circle cx="360.8" cy="503.2" r="4.4"/><circle cx="360.8" cy="520.8" r="4.4"/><circle cx="360.8" cy="538.4" r="4.4"/></g>
+<circle cx="149.6" cy="503.2" r="7.6" class="f-ink a-pop" style="--d:0.50s"/>
+<g class="f-quiet"><circle cx="448.8" cy="344.8" r="4.4"/><circle cx="448.8" cy="362.4" r="4.4"/><circle cx="448.8" cy="380.0" r="4.4"/><circle cx="448.8" cy="397.6" r="4.4"/><circle cx="448.8" cy="415.2" r="4.4"/><circle cx="448.8" cy="432.8" r="4.4"/><circle cx="448.8" cy="450.4" r="4.4"/><circle cx="448.8" cy="468.0" r="4.4"/><circle cx="448.8" cy="485.6" r="4.4"/><circle cx="448.8" cy="503.2" r="4.4"/><circle cx="448.8" cy="520.8" r="4.4"/><circle cx="448.8" cy="538.4" r="4.4"/><circle cx="448.8" cy="573.6" r="4.4"/><circle cx="448.8" cy="591.2" r="4.4"/><circle cx="448.8" cy="608.8" r="4.4"/><circle cx="448.8" cy="626.4" r="4.4"/><circle cx="448.8" cy="644.0" r="4.4"/><circle cx="448.8" cy="661.6" r="4.4"/><circle cx="448.8" cy="679.2" r="4.4"/><circle cx="448.8" cy="696.8" r="4.4"/><circle cx="448.8" cy="714.4" r="4.4"/><circle cx="466.4" cy="344.8" r="4.4"/><circle cx="466.4" cy="362.4" r="4.4"/><circle cx="466.4" cy="380.0" r="4.4"/><circle cx="466.4" cy="415.2" r="4.4"/><circle cx="466.4" cy="450.4" r="4.4"/><circle cx="466.4" cy="468.0" r="4.4"/><circle cx="466.4" cy="485.6" r="4.4"/><circle cx="466.4" cy="503.2" r="4.4"/><circle cx="466.4" cy="520.8" r="4.4"/><circle cx="466.4" cy="538.4" r="4.4"/><circle cx="466.4" cy="556.0" r="4.4"/><circle cx="466.4" cy="573.6" r="4.4"/><circle cx="466.4" cy="591.2" r="4.4"/><circle cx="466.4" cy="608.8" r="4.4"/><circle cx="466.4" cy="626.4" r="4.4"/><circle cx="466.4" cy="644.0" r="4.4"/><circle cx="466.4" cy="661.6" r="4.4"/><circle cx="466.4" cy="679.2" r="4.4"/><circle cx="466.4" cy="696.8" r="4.4"/><circle cx="466.4" cy="714.4" r="4.4"/><circle cx="484.0" cy="344.8" r="4.4"/><circle cx="484.0" cy="362.4" r="4.4"/><circle cx="484.0" cy="380.0" r="4.4"/><circle cx="484.0" cy="397.6" r="4.4"/><circle cx="484.0" cy="415.2" r="4.4"/><circle cx="484.0" cy="432.8" r="4.4"/><circle cx="484.0" cy="450.4" r="4.4"/><circle cx="484.0" cy="468.0" r="4.4"/><circle cx="484.0" cy="485.6" r="4.4"/><circle cx="484.0" cy="503.2" r="4.4"/><circle cx="484.0" cy="520.8" r="4.4"/><circle cx="484.0" cy="538.4" r="4.4"/><circle cx="484.0" cy="556.0" r="4.4"/><circle cx="484.0" cy="573.6" r="4.4"/><circle cx="484.0" cy="591.2" r="4.4"/><circle cx="484.0" cy="608.8" r="4.4"/><circle cx="484.0" cy="626.4" r="4.4"/><circle cx="484.0" cy="644.0" r="4.4"/><circle cx="484.0" cy="661.6" r="4.4"/><circle cx="484.0" cy="679.2" r="4.4"/><circle cx="484.0" cy="696.8" r="4.4"/><circle cx="484.0" cy="714.4" r="4.4"/><circle cx="501.6" cy="344.8" r="4.4"/><circle cx="501.6" cy="362.4" r="4.4"/><circle cx="501.6" cy="380.0" r="4.4"/><circle cx="501.6" cy="397.6" r="4.4"/><circle cx="501.6" cy="415.2" r="4.4"/><circle cx="501.6" cy="432.8" r="4.4"/><circle cx="501.6" cy="450.4" r="4.4"/><circle cx="501.6" cy="468.0" r="4.4"/><circle cx="501.6" cy="485.6" r="4.4"/><circle cx="501.6" cy="503.2" r="4.4"/><circle cx="501.6" cy="538.4" r="4.4"/><circle cx="501.6" cy="556.0" r="4.4"/><circle cx="501.6" cy="573.6" r="4.4"/><circle cx="501.6" cy="591.2" r="4.4"/><circle cx="501.6" cy="608.8" r="4.4"/><circle cx="501.6" cy="626.4" r="4.4"/><circle cx="501.6" cy="644.0" r="4.4"/><circle cx="501.6" cy="661.6" r="4.4"/><circle cx="501.6" cy="679.2" r="4.4"/><circle cx="501.6" cy="696.8" r="4.4"/><circle cx="501.6" cy="714.4" r="4.4"/><circle cx="519.2" cy="344.8" r="4.4"/><circle cx="519.2" cy="362.4" r="4.4"/><circle cx="519.2" cy="380.0" r="4.4"/><circle cx="519.2" cy="397.6" r="4.4"/><circle cx="519.2" cy="415.2" r="4.4"/><circle cx="519.2" cy="432.8" r="4.4"/><circle cx="519.2" cy="450.4" r="4.4"/><circle cx="519.2" cy="468.0" r="4.4"/><circle cx="519.2" cy="485.6" r="4.4"/><circle cx="519.2" cy="503.2" r="4.4"/><circle cx="519.2" cy="520.8" r="4.4"/><circle cx="519.2" cy="538.4" r="4.4"/><circle cx="519.2" cy="556.0" r="4.4"/><circle cx="519.2" cy="573.6" r="4.4"/><circle cx="519.2" cy="591.2" r="4.4"/><circle cx="519.2" cy="608.8" r="4.4"/><circle cx="519.2" cy="626.4" r="4.4"/><circle cx="519.2" cy="644.0" r="4.4"/><circle cx="519.2" cy="661.6" r="4.4"/><circle cx="519.2" cy="679.2" r="4.4"/><circle cx="519.2" cy="696.8" r="4.4"/><circle cx="519.2" cy="714.4" r="4.4"/><circle cx="536.8" cy="344.8" r="4.4"/><circle cx="536.8" cy="362.4" r="4.4"/><circle cx="536.8" cy="380.0" r="4.4"/><circle cx="536.8" cy="397.6" r="4.4"/><circle cx="536.8" cy="415.2" r="4.4"/><circle cx="536.8" cy="432.8" r="4.4"/><circle cx="536.8" cy="450.4" r="4.4"/><circle cx="536.8" cy="468.0" r="4.4"/><circle cx="536.8" cy="485.6" r="4.4"/><circle cx="536.8" cy="503.2" r="4.4"/><circle cx="536.8" cy="520.8" r="4.4"/><circle cx="536.8" cy="538.4" r="4.4"/><circle cx="536.8" cy="556.0" r="4.4"/><circle cx="536.8" cy="573.6" r="4.4"/><circle cx="536.8" cy="591.2" r="4.4"/><circle cx="536.8" cy="608.8" r="4.4"/><circle cx="536.8" cy="626.4" r="4.4"/><circle cx="536.8" cy="644.0" r="4.4"/><circle cx="536.8" cy="661.6" r="4.4"/><circle cx="536.8" cy="679.2" r="4.4"/><circle cx="536.8" cy="696.8" r="4.4"/><circle cx="536.8" cy="714.4" r="4.4"/><circle cx="554.4" cy="344.8" r="4.4"/><circle cx="554.4" cy="362.4" r="4.4"/><circle cx="554.4" cy="380.0" r="4.4"/><circle cx="554.4" cy="415.2" r="4.4"/><circle cx="554.4" cy="432.8" r="4.4"/><circle cx="554.4" cy="450.4" r="4.4"/><circle cx="554.4" cy="468.0" r="4.4"/><circle cx="554.4" cy="485.6" r="4.4"/><circle cx="554.4" cy="503.2" r="4.4"/><circle cx="554.4" cy="520.8" r="4.4"/><circle cx="554.4" cy="538.4" r="4.4"/><circle cx="554.4" cy="556.0" r="4.4"/><circle cx="554.4" cy="573.6" r="4.4"/><circle cx="554.4" cy="591.2" r="4.4"/><circle cx="554.4" cy="608.8" r="4.4"/><circle cx="554.4" cy="626.4" r="4.4"/><circle cx="554.4" cy="644.0" r="4.4"/><circle cx="554.4" cy="661.6" r="4.4"/><circle cx="554.4" cy="679.2" r="4.4"/><circle cx="554.4" cy="696.8" r="4.4"/><circle cx="554.4" cy="714.4" r="4.4"/><circle cx="572.0" cy="344.8" r="4.4"/><circle cx="572.0" cy="362.4" r="4.4"/><circle cx="572.0" cy="380.0" r="4.4"/><circle cx="572.0" cy="397.6" r="4.4"/><circle cx="572.0" cy="415.2" r="4.4"/><circle cx="572.0" cy="432.8" r="4.4"/><circle cx="572.0" cy="450.4" r="4.4"/><circle cx="572.0" cy="468.0" r="4.4"/><circle cx="572.0" cy="485.6" r="4.4"/><circle cx="572.0" cy="503.2" r="4.4"/><circle cx="572.0" cy="520.8" r="4.4"/><circle cx="572.0" cy="538.4" r="4.4"/><circle cx="572.0" cy="556.0" r="4.4"/><circle cx="572.0" cy="573.6" r="4.4"/><circle cx="572.0" cy="591.2" r="4.4"/><circle cx="572.0" cy="608.8" r="4.4"/><circle cx="572.0" cy="644.0" r="4.4"/><circle cx="572.0" cy="661.6" r="4.4"/><circle cx="572.0" cy="679.2" r="4.4"/><circle cx="572.0" cy="696.8" r="4.4"/><circle cx="572.0" cy="714.4" r="4.4"/><circle cx="589.6" cy="344.8" r="4.4"/><circle cx="589.6" cy="362.4" r="4.4"/><circle cx="589.6" cy="380.0" r="4.4"/><circle cx="589.6" cy="397.6" r="4.4"/><circle cx="589.6" cy="415.2" r="4.4"/><circle cx="589.6" cy="432.8" r="4.4"/><circle cx="589.6" cy="450.4" r="4.4"/><circle cx="589.6" cy="468.0" r="4.4"/><circle cx="589.6" cy="485.6" r="4.4"/><circle cx="589.6" cy="503.2" r="4.4"/><circle cx="589.6" cy="538.4" r="4.4"/><circle cx="589.6" cy="556.0" r="4.4"/><circle cx="589.6" cy="573.6" r="4.4"/><circle cx="589.6" cy="591.2" r="4.4"/><circle cx="589.6" cy="608.8" r="4.4"/><circle cx="589.6" cy="626.4" r="4.4"/><circle cx="589.6" cy="644.0" r="4.4"/><circle cx="589.6" cy="679.2" r="4.4"/><circle cx="589.6" cy="696.8" r="4.4"/><circle cx="589.6" cy="714.4" r="4.4"/><circle cx="607.2" cy="344.8" r="4.4"/><circle cx="607.2" cy="362.4" r="4.4"/><circle cx="607.2" cy="380.0" r="4.4"/><circle cx="607.2" cy="415.2" r="4.4"/><circle cx="607.2" cy="450.4" r="4.4"/><circle cx="607.2" cy="468.0" r="4.4"/><circle cx="607.2" cy="485.6" r="4.4"/><circle cx="607.2" cy="503.2" r="4.4"/><circle cx="607.2" cy="520.8" r="4.4"/><circle cx="607.2" cy="573.6" r="4.4"/><circle cx="607.2" cy="591.2" r="4.4"/><circle cx="607.2" cy="608.8" r="4.4"/><circle cx="607.2" cy="626.4" r="4.4"/><circle cx="607.2" cy="644.0" r="4.4"/><circle cx="607.2" cy="661.6" r="4.4"/><circle cx="607.2" cy="679.2" r="4.4"/><circle cx="607.2" cy="696.8" r="4.4"/><circle cx="607.2" cy="714.4" r="4.4"/><circle cx="624.8" cy="344.8" r="4.4"/><circle cx="624.8" cy="362.4" r="4.4"/><circle cx="624.8" cy="380.0" r="4.4"/><circle cx="624.8" cy="397.6" r="4.4"/><circle cx="624.8" cy="415.2" r="4.4"/><circle cx="624.8" cy="432.8" r="4.4"/><circle cx="624.8" cy="450.4" r="4.4"/><circle cx="624.8" cy="468.0" r="4.4"/><circle cx="624.8" cy="485.6" r="4.4"/><circle cx="624.8" cy="503.2" r="4.4"/><circle cx="624.8" cy="520.8" r="4.4"/><circle cx="624.8" cy="538.4" r="4.4"/><circle cx="624.8" cy="556.0" r="4.4"/><circle cx="624.8" cy="573.6" r="4.4"/><circle cx="624.8" cy="591.2" r="4.4"/><circle cx="624.8" cy="608.8" r="4.4"/><circle cx="624.8" cy="626.4" r="4.4"/><circle cx="624.8" cy="644.0" r="4.4"/><circle cx="624.8" cy="679.2" r="4.4"/><circle cx="624.8" cy="696.8" r="4.4"/><circle cx="624.8" cy="714.4" r="4.4"/><circle cx="642.4" cy="344.8" r="4.4"/><circle cx="642.4" cy="362.4" r="4.4"/><circle cx="642.4" cy="380.0" r="4.4"/><circle cx="642.4" cy="397.6" r="4.4"/><circle cx="642.4" cy="415.2" r="4.4"/><circle cx="642.4" cy="432.8" r="4.4"/><circle cx="642.4" cy="450.4" r="4.4"/><circle cx="642.4" cy="468.0" r="4.4"/><circle cx="642.4" cy="485.6" r="4.4"/><circle cx="642.4" cy="503.2" r="4.4"/><circle cx="642.4" cy="520.8" r="4.4"/><circle cx="642.4" cy="538.4" r="4.4"/><circle cx="642.4" cy="556.0" r="4.4"/><circle cx="642.4" cy="573.6" r="4.4"/><circle cx="642.4" cy="591.2" r="4.4"/><circle cx="642.4" cy="608.8" r="4.4"/><circle cx="642.4" cy="626.4" r="4.4"/><circle cx="642.4" cy="644.0" r="4.4"/><circle cx="642.4" cy="661.6" r="4.4"/><circle cx="642.4" cy="679.2" r="4.4"/><circle cx="642.4" cy="696.8" r="4.4"/><circle cx="660.0" cy="344.8" r="4.4"/><circle cx="660.0" cy="362.4" r="4.4"/><circle cx="660.0" cy="380.0" r="4.4"/><circle cx="660.0" cy="415.2" r="4.4"/><circle cx="660.0" cy="432.8" r="4.4"/><circle cx="660.0" cy="450.4" r="4.4"/><circle cx="660.0" cy="468.0" r="4.4"/><circle cx="660.0" cy="485.6" r="4.4"/><circle cx="660.0" cy="503.2" r="4.4"/><circle cx="660.0" cy="520.8" r="4.4"/><circle cx="660.0" cy="538.4" r="4.4"/><circle cx="660.0" cy="556.0" r="4.4"/><circle cx="660.0" cy="573.6" r="4.4"/><circle cx="660.0" cy="591.2" r="4.4"/><circle cx="660.0" cy="626.4" r="4.4"/><circle cx="660.0" cy="644.0" r="4.4"/><circle cx="660.0" cy="661.6" r="4.4"/><circle cx="660.0" cy="679.2" r="4.4"/><circle cx="660.0" cy="696.8" r="4.4"/><circle cx="660.0" cy="714.4" r="4.4"/><circle cx="677.6" cy="344.8" r="4.4"/><circle cx="677.6" cy="362.4" r="4.4"/><circle cx="677.6" cy="380.0" r="4.4"/><circle cx="677.6" cy="397.6" r="4.4"/><circle cx="677.6" cy="415.2" r="4.4"/><circle cx="677.6" cy="432.8" r="4.4"/><circle cx="677.6" cy="450.4" r="4.4"/><circle cx="677.6" cy="485.6" r="4.4"/><circle cx="677.6" cy="503.2" r="4.4"/><circle cx="677.6" cy="520.8" r="4.4"/><circle cx="677.6" cy="538.4" r="4.4"/><circle cx="677.6" cy="556.0" r="4.4"/><circle cx="677.6" cy="573.6" r="4.4"/><circle cx="677.6" cy="591.2" r="4.4"/><circle cx="677.6" cy="608.8" r="4.4"/><circle cx="677.6" cy="626.4" r="4.4"/><circle cx="677.6" cy="644.0" r="4.4"/><circle cx="677.6" cy="661.6" r="4.4"/><circle cx="677.6" cy="679.2" r="4.4"/><circle cx="677.6" cy="696.8" r="4.4"/><circle cx="677.6" cy="714.4" r="4.4"/><circle cx="695.2" cy="344.8" r="4.4"/><circle cx="695.2" cy="362.4" r="4.4"/><circle cx="695.2" cy="380.0" r="4.4"/><circle cx="695.2" cy="397.6" r="4.4"/><circle cx="695.2" cy="415.2" r="4.4"/><circle cx="695.2" cy="432.8" r="4.4"/><circle cx="695.2" cy="450.4" r="4.4"/><circle cx="695.2" cy="468.0" r="4.4"/><circle cx="695.2" cy="485.6" r="4.4"/><circle cx="695.2" cy="503.2" r="4.4"/><circle cx="695.2" cy="520.8" r="4.4"/><circle cx="695.2" cy="538.4" r="4.4"/><circle cx="695.2" cy="556.0" r="4.4"/><circle cx="695.2" cy="573.6" r="4.4"/><circle cx="695.2" cy="608.8" r="4.4"/><circle cx="695.2" cy="626.4" r="4.4"/><circle cx="695.2" cy="644.0" r="4.4"/><circle cx="695.2" cy="661.6" r="4.4"/><circle cx="695.2" cy="679.2" r="4.4"/><circle cx="695.2" cy="696.8" r="4.4"/><circle cx="695.2" cy="714.4" r="4.4"/><circle cx="712.8" cy="362.4" r="4.4"/><circle cx="712.8" cy="380.0" r="4.4"/><circle cx="712.8" cy="397.6" r="4.4"/><circle cx="712.8" cy="415.2" r="4.4"/><circle cx="712.8" cy="432.8" r="4.4"/><circle cx="712.8" cy="450.4" r="4.4"/><circle cx="712.8" cy="468.0" r="4.4"/><circle cx="712.8" cy="485.6" r="4.4"/><circle cx="712.8" cy="503.2" r="4.4"/><circle cx="712.8" cy="520.8" r="4.4"/><circle cx="712.8" cy="538.4" r="4.4"/><circle cx="712.8" cy="556.0" r="4.4"/><circle cx="712.8" cy="573.6" r="4.4"/><circle cx="712.8" cy="591.2" r="4.4"/><circle cx="712.8" cy="608.8" r="4.4"/><circle cx="712.8" cy="626.4" r="4.4"/><circle cx="712.8" cy="644.0" r="4.4"/><circle cx="712.8" cy="661.6" r="4.4"/><circle cx="712.8" cy="679.2" r="4.4"/><circle cx="712.8" cy="696.8" r="4.4"/><circle cx="712.8" cy="714.4" r="4.4"/><circle cx="730.4" cy="344.8" r="4.4"/><circle cx="730.4" cy="362.4" r="4.4"/><circle cx="730.4" cy="380.0" r="4.4"/><circle cx="730.4" cy="397.6" r="4.4"/><circle cx="730.4" cy="415.2" r="4.4"/><circle cx="730.4" cy="432.8" r="4.4"/><circle cx="730.4" cy="450.4" r="4.4"/><circle cx="730.4" cy="468.0" r="4.4"/><circle cx="730.4" cy="485.6" r="4.4"/><circle cx="730.4" cy="503.2" r="4.4"/><circle cx="730.4" cy="520.8" r="4.4"/><circle cx="730.4" cy="538.4" r="4.4"/><circle cx="730.4" cy="556.0" r="4.4"/><circle cx="730.4" cy="591.2" r="4.4"/><circle cx="730.4" cy="608.8" r="4.4"/><circle cx="730.4" cy="626.4" r="4.4"/><circle cx="730.4" cy="644.0" r="4.4"/><circle cx="730.4" cy="661.6" r="4.4"/><circle cx="730.4" cy="679.2" r="4.4"/><circle cx="730.4" cy="696.8" r="4.4"/><circle cx="730.4" cy="714.4" r="4.4"/><circle cx="748.0" cy="344.8" r="4.4"/><circle cx="748.0" cy="362.4" r="4.4"/><circle cx="748.0" cy="380.0" r="4.4"/><circle cx="748.0" cy="397.6" r="4.4"/><circle cx="748.0" cy="415.2" r="4.4"/><circle cx="748.0" cy="432.8" r="4.4"/><circle cx="748.0" cy="450.4" r="4.4"/><circle cx="748.0" cy="468.0" r="4.4"/><circle cx="748.0" cy="485.6" r="4.4"/><circle cx="748.0" cy="503.2" r="4.4"/><circle cx="748.0" cy="520.8" r="4.4"/><circle cx="748.0" cy="538.4" r="4.4"/><circle cx="748.0" cy="556.0" r="4.4"/><circle cx="748.0" cy="573.6" r="4.4"/><circle cx="748.0" cy="591.2" r="4.4"/><circle cx="748.0" cy="608.8" r="4.4"/><circle cx="748.0" cy="626.4" r="4.4"/><circle cx="748.0" cy="644.0" r="4.4"/><circle cx="748.0" cy="661.6" r="4.4"/><circle cx="748.0" cy="679.2" r="4.4"/><circle cx="748.0" cy="696.8" r="4.4"/><circle cx="748.0" cy="714.4" r="4.4"/><circle cx="765.6" cy="344.8" r="4.4"/><circle cx="765.6" cy="362.4" r="4.4"/><circle cx="765.6" cy="380.0" r="4.4"/><circle cx="765.6" cy="397.6" r="4.4"/><circle cx="765.6" cy="415.2" r="4.4"/><circle cx="765.6" cy="432.8" r="4.4"/><circle cx="765.6" cy="450.4" r="4.4"/><circle cx="765.6" cy="468.0" r="4.4"/><circle cx="765.6" cy="503.2" r="4.4"/><circle cx="765.6" cy="520.8" r="4.4"/><circle cx="765.6" cy="538.4" r="4.4"/><circle cx="765.6" cy="556.0" r="4.4"/><circle cx="765.6" cy="573.6" r="4.4"/><circle cx="765.6" cy="591.2" r="4.4"/><circle cx="765.6" cy="608.8" r="4.4"/><circle cx="765.6" cy="626.4" r="4.4"/><circle cx="765.6" cy="644.0" r="4.4"/><circle cx="765.6" cy="661.6" r="4.4"/><circle cx="765.6" cy="679.2" r="4.4"/><circle cx="765.6" cy="696.8" r="4.4"/><circle cx="765.6" cy="714.4" r="4.4"/><circle cx="783.2" cy="344.8" r="4.4"/><circle cx="783.2" cy="362.4" r="4.4"/><circle cx="783.2" cy="380.0" r="4.4"/><circle cx="783.2" cy="397.6" r="4.4"/><circle cx="783.2" cy="415.2" r="4.4"/><circle cx="783.2" cy="432.8" r="4.4"/><circle cx="783.2" cy="450.4" r="4.4"/><circle cx="783.2" cy="468.0" r="4.4"/><circle cx="783.2" cy="485.6" r="4.4"/><circle cx="783.2" cy="503.2" r="4.4"/><circle cx="783.2" cy="520.8" r="4.4"/><circle cx="783.2" cy="538.4" r="4.4"/><circle cx="783.2" cy="573.6" r="4.4"/><circle cx="783.2" cy="591.2" r="4.4"/><circle cx="783.2" cy="608.8" r="4.4"/><circle cx="783.2" cy="626.4" r="4.4"/><circle cx="783.2" cy="644.0" r="4.4"/><circle cx="783.2" cy="661.6" r="4.4"/><circle cx="783.2" cy="679.2" r="4.4"/><circle cx="783.2" cy="696.8" r="4.4"/><circle cx="783.2" cy="714.4" r="4.4"/><circle cx="800.8" cy="344.8" r="4.4"/><circle cx="800.8" cy="362.4" r="4.4"/><circle cx="800.8" cy="380.0" r="4.4"/><circle cx="800.8" cy="397.6" r="4.4"/><circle cx="800.8" cy="415.2" r="4.4"/><circle cx="800.8" cy="432.8" r="4.4"/><circle cx="800.8" cy="450.4" r="4.4"/><circle cx="800.8" cy="468.0" r="4.4"/><circle cx="800.8" cy="485.6" r="4.4"/><circle cx="800.8" cy="503.2" r="4.4"/><circle cx="800.8" cy="520.8" r="4.4"/><circle cx="800.8" cy="538.4" r="4.4"/><circle cx="800.8" cy="556.0" r="4.4"/><circle cx="800.8" cy="573.6" r="4.4"/><circle cx="800.8" cy="591.2" r="4.4"/><circle cx="800.8" cy="608.8" r="4.4"/><circle cx="800.8" cy="626.4" r="4.4"/><circle cx="800.8" cy="644.0" r="4.4"/><circle cx="800.8" cy="661.6" r="4.4"/><circle cx="800.8" cy="679.2" r="4.4"/><circle cx="800.8" cy="696.8" r="4.4"/><circle cx="800.8" cy="714.4" r="4.4"/><circle cx="818.4" cy="344.8" r="4.4"/><circle cx="818.4" cy="362.4" r="4.4"/><circle cx="818.4" cy="380.0" r="4.4"/><circle cx="818.4" cy="397.6" r="4.4"/><circle cx="818.4" cy="415.2" r="4.4"/><circle cx="818.4" cy="432.8" r="4.4"/><circle cx="818.4" cy="450.4" r="4.4"/><circle cx="818.4" cy="468.0" r="4.4"/><circle cx="818.4" cy="485.6" r="4.4"/><circle cx="818.4" cy="503.2" r="4.4"/><circle cx="818.4" cy="520.8" r="4.4"/><circle cx="818.4" cy="538.4" r="4.4"/><circle cx="818.4" cy="573.6" r="4.4"/><circle cx="818.4" cy="591.2" r="4.4"/><circle cx="818.4" cy="608.8" r="4.4"/><circle cx="818.4" cy="626.4" r="4.4"/><circle cx="818.4" cy="644.0" r="4.4"/><circle cx="818.4" cy="661.6" r="4.4"/><circle cx="818.4" cy="679.2" r="4.4"/><circle cx="818.4" cy="696.8" r="4.4"/><circle cx="818.4" cy="714.4" r="4.4"/><circle cx="836.0" cy="344.8" r="4.4"/><circle cx="836.0" cy="362.4" r="4.4"/><circle cx="836.0" cy="380.0" r="4.4"/><circle cx="836.0" cy="397.6" r="4.4"/><circle cx="836.0" cy="415.2" r="4.4"/><circle cx="836.0" cy="450.4" r="4.4"/><circle cx="836.0" cy="468.0" r="4.4"/><circle cx="836.0" cy="485.6" r="4.4"/><circle cx="836.0" cy="503.2" r="4.4"/><circle cx="836.0" cy="520.8" r="4.4"/><circle cx="836.0" cy="538.4" r="4.4"/><circle cx="836.0" cy="556.0" r="4.4"/><circle cx="836.0" cy="573.6" r="4.4"/><circle cx="836.0" cy="591.2" r="4.4"/><circle cx="836.0" cy="608.8" r="4.4"/><circle cx="836.0" cy="626.4" r="4.4"/><circle cx="836.0" cy="644.0" r="4.4"/><circle cx="836.0" cy="661.6" r="4.4"/><circle cx="836.0" cy="679.2" r="4.4"/><circle cx="836.0" cy="696.8" r="4.4"/><circle cx="836.0" cy="714.4" r="4.4"/><circle cx="853.6" cy="344.8" r="4.4"/><circle cx="853.6" cy="362.4" r="4.4"/><circle cx="853.6" cy="380.0" r="4.4"/><circle cx="853.6" cy="415.2" r="4.4"/><circle cx="853.6" cy="432.8" r="4.4"/><circle cx="853.6" cy="450.4" r="4.4"/><circle cx="853.6" cy="468.0" r="4.4"/><circle cx="853.6" cy="485.6" r="4.4"/><circle cx="853.6" cy="503.2" r="4.4"/><circle cx="853.6" cy="520.8" r="4.4"/><circle cx="853.6" cy="538.4" r="4.4"/><circle cx="853.6" cy="556.0" r="4.4"/><circle cx="853.6" cy="573.6" r="4.4"/><circle cx="853.6" cy="591.2" r="4.4"/><circle cx="853.6" cy="608.8" r="4.4"/><circle cx="853.6" cy="626.4" r="4.4"/><circle cx="853.6" cy="644.0" r="4.4"/><circle cx="853.6" cy="661.6" r="4.4"/><circle cx="853.6" cy="679.2" r="4.4"/><circle cx="853.6" cy="696.8" r="4.4"/><circle cx="853.6" cy="714.4" r="4.4"/><circle cx="871.2" cy="344.8" r="4.4"/><circle cx="871.2" cy="362.4" r="4.4"/><circle cx="871.2" cy="380.0" r="4.4"/><circle cx="871.2" cy="397.6" r="4.4"/><circle cx="871.2" cy="450.4" r="4.4"/><circle cx="871.2" cy="468.0" r="4.4"/><circle cx="871.2" cy="485.6" r="4.4"/><circle cx="871.2" cy="503.2" r="4.4"/><circle cx="871.2" cy="520.8" r="4.4"/><circle cx="871.2" cy="538.4" r="4.4"/><circle cx="871.2" cy="556.0" r="4.4"/><circle cx="871.2" cy="573.6" r="4.4"/><circle cx="871.2" cy="591.2" r="4.4"/><circle cx="871.2" cy="608.8" r="4.4"/><circle cx="871.2" cy="626.4" r="4.4"/><circle cx="871.2" cy="644.0" r="4.4"/><circle cx="871.2" cy="679.2" r="4.4"/><circle cx="871.2" cy="696.8" r="4.4"/><circle cx="871.2" cy="714.4" r="4.4"/><circle cx="888.8" cy="362.4" r="4.4"/><circle cx="888.8" cy="380.0" r="4.4"/><circle cx="888.8" cy="415.2" r="4.4"/><circle cx="888.8" cy="432.8" r="4.4"/><circle cx="888.8" cy="450.4" r="4.4"/><circle cx="888.8" cy="468.0" r="4.4"/><circle cx="888.8" cy="485.6" r="4.4"/><circle cx="888.8" cy="503.2" r="4.4"/><circle cx="888.8" cy="520.8" r="4.4"/><circle cx="888.8" cy="538.4" r="4.4"/><circle cx="888.8" cy="556.0" r="4.4"/><circle cx="888.8" cy="573.6" r="4.4"/><circle cx="888.8" cy="591.2" r="4.4"/><circle cx="888.8" cy="608.8" r="4.4"/><circle cx="888.8" cy="626.4" r="4.4"/><circle cx="888.8" cy="644.0" r="4.4"/><circle cx="888.8" cy="661.6" r="4.4"/><circle cx="888.8" cy="679.2" r="4.4"/><circle cx="888.8" cy="696.8" r="4.4"/><circle cx="888.8" cy="714.4" r="4.4"/><circle cx="906.4" cy="344.8" r="4.4"/><circle cx="906.4" cy="362.4" r="4.4"/><circle cx="906.4" cy="380.0" r="4.4"/><circle cx="906.4" cy="397.6" r="4.4"/><circle cx="906.4" cy="415.2" r="4.4"/><circle cx="906.4" cy="432.8" r="4.4"/><circle cx="906.4" cy="450.4" r="4.4"/><circle cx="906.4" cy="468.0" r="4.4"/><circle cx="906.4" cy="485.6" r="4.4"/><circle cx="906.4" cy="503.2" r="4.4"/><circle cx="906.4" cy="538.4" r="4.4"/><circle cx="906.4" cy="556.0" r="4.4"/><circle cx="906.4" cy="573.6" r="4.4"/><circle cx="906.4" cy="591.2" r="4.4"/><circle cx="906.4" cy="608.8" r="4.4"/><circle cx="906.4" cy="626.4" r="4.4"/><circle cx="906.4" cy="644.0" r="4.4"/><circle cx="906.4" cy="661.6" r="4.4"/><circle cx="906.4" cy="679.2" r="4.4"/><circle cx="906.4" cy="696.8" r="4.4"/><circle cx="906.4" cy="714.4" r="4.4"/><circle cx="924.0" cy="344.8" r="4.4"/><circle cx="924.0" cy="362.4" r="4.4"/><circle cx="924.0" cy="380.0" r="4.4"/><circle cx="924.0" cy="397.6" r="4.4"/><circle cx="924.0" cy="415.2" r="4.4"/><circle cx="924.0" cy="432.8" r="4.4"/><circle cx="924.0" cy="450.4" r="4.4"/><circle cx="924.0" cy="468.0" r="4.4"/><circle cx="924.0" cy="485.6" r="4.4"/><circle cx="924.0" cy="520.8" r="4.4"/><circle cx="924.0" cy="538.4" r="4.4"/><circle cx="924.0" cy="556.0" r="4.4"/><circle cx="924.0" cy="573.6" r="4.4"/><circle cx="924.0" cy="591.2" r="4.4"/><circle cx="924.0" cy="608.8" r="4.4"/><circle cx="924.0" cy="626.4" r="4.4"/><circle cx="924.0" cy="644.0" r="4.4"/><circle cx="924.0" cy="661.6" r="4.4"/><circle cx="924.0" cy="679.2" r="4.4"/><circle cx="924.0" cy="696.8" r="4.4"/><circle cx="924.0" cy="714.4" r="4.4"/><circle cx="941.6" cy="344.8" r="4.4"/><circle cx="941.6" cy="362.4" r="4.4"/><circle cx="941.6" cy="380.0" r="4.4"/><circle cx="941.6" cy="397.6" r="4.4"/><circle cx="941.6" cy="415.2" r="4.4"/><circle cx="941.6" cy="432.8" r="4.4"/><circle cx="941.6" cy="468.0" r="4.4"/><circle cx="941.6" cy="485.6" r="4.4"/><circle cx="941.6" cy="503.2" r="4.4"/><circle cx="941.6" cy="520.8" r="4.4"/><circle cx="941.6" cy="538.4" r="4.4"/><circle cx="941.6" cy="556.0" r="4.4"/><circle cx="941.6" cy="573.6" r="4.4"/><circle cx="941.6" cy="591.2" r="4.4"/><circle cx="941.6" cy="608.8" r="4.4"/><circle cx="941.6" cy="626.4" r="4.4"/><circle cx="941.6" cy="644.0" r="4.4"/><circle cx="941.6" cy="661.6" r="4.4"/><circle cx="941.6" cy="679.2" r="4.4"/><circle cx="941.6" cy="714.4" r="4.4"/><circle cx="959.2" cy="344.8" r="4.4"/><circle cx="959.2" cy="362.4" r="4.4"/><circle cx="959.2" cy="380.0" r="4.4"/><circle cx="959.2" cy="397.6" r="4.4"/><circle cx="959.2" cy="415.2" r="4.4"/><circle cx="959.2" cy="432.8" r="4.4"/><circle cx="959.2" cy="450.4" r="4.4"/><circle cx="959.2" cy="468.0" r="4.4"/><circle cx="959.2" cy="485.6" r="4.4"/><circle cx="959.2" cy="503.2" r="4.4"/><circle cx="959.2" cy="520.8" r="4.4"/><circle cx="959.2" cy="538.4" r="4.4"/><circle cx="959.2" cy="556.0" r="4.4"/><circle cx="959.2" cy="573.6" r="4.4"/><circle cx="959.2" cy="591.2" r="4.4"/><circle cx="959.2" cy="608.8" r="4.4"/><circle cx="959.2" cy="626.4" r="4.4"/><circle cx="959.2" cy="644.0" r="4.4"/><circle cx="959.2" cy="661.6" r="4.4"/><circle cx="959.2" cy="679.2" r="4.4"/><circle cx="959.2" cy="696.8" r="4.4"/><circle cx="959.2" cy="714.4" r="4.4"/><circle cx="976.8" cy="344.8" r="4.4"/><circle cx="976.8" cy="362.4" r="4.4"/><circle cx="976.8" cy="380.0" r="4.4"/><circle cx="976.8" cy="397.6" r="4.4"/><circle cx="976.8" cy="415.2" r="4.4"/><circle cx="976.8" cy="432.8" r="4.4"/><circle cx="976.8" cy="450.4" r="4.4"/><circle cx="976.8" cy="468.0" r="4.4"/><circle cx="976.8" cy="485.6" r="4.4"/><circle cx="976.8" cy="503.2" r="4.4"/><circle cx="976.8" cy="520.8" r="4.4"/><circle cx="976.8" cy="538.4" r="4.4"/><circle cx="976.8" cy="556.0" r="4.4"/><circle cx="976.8" cy="573.6" r="4.4"/><circle cx="976.8" cy="591.2" r="4.4"/><circle cx="976.8" cy="608.8" r="4.4"/><circle cx="976.8" cy="626.4" r="4.4"/><circle cx="976.8" cy="644.0" r="4.4"/><circle cx="976.8" cy="661.6" r="4.4"/><circle cx="976.8" cy="679.2" r="4.4"/><circle cx="976.8" cy="714.4" r="4.4"/><circle cx="994.4" cy="344.8" r="4.4"/><circle cx="994.4" cy="362.4" r="4.4"/><circle cx="994.4" cy="380.0" r="4.4"/><circle cx="994.4" cy="397.6" r="4.4"/><circle cx="994.4" cy="415.2" r="4.4"/><circle cx="994.4" cy="432.8" r="4.4"/><circle cx="994.4" cy="450.4" r="4.4"/><circle cx="994.4" cy="468.0" r="4.4"/><circle cx="994.4" cy="485.6" r="4.4"/><circle cx="994.4" cy="503.2" r="4.4"/><circle cx="994.4" cy="520.8" r="4.4"/><circle cx="994.4" cy="538.4" r="4.4"/><circle cx="994.4" cy="556.0" r="4.4"/><circle cx="994.4" cy="573.6" r="4.4"/><circle cx="994.4" cy="591.2" r="4.4"/><circle cx="994.4" cy="608.8" r="4.4"/><circle cx="994.4" cy="626.4" r="4.4"/><circle cx="994.4" cy="644.0" r="4.4"/><circle cx="994.4" cy="661.6" r="4.4"/><circle cx="994.4" cy="679.2" r="4.4"/><circle cx="994.4" cy="714.4" r="4.4"/><circle cx="1012.0" cy="344.8" r="4.4"/><circle cx="1012.0" cy="362.4" r="4.4"/><circle cx="1012.0" cy="380.0" r="4.4"/><circle cx="1012.0" cy="397.6" r="4.4"/><circle cx="1012.0" cy="415.2" r="4.4"/><circle cx="1012.0" cy="432.8" r="4.4"/><circle cx="1012.0" cy="450.4" r="4.4"/><circle cx="1012.0" cy="468.0" r="4.4"/><circle cx="1012.0" cy="503.2" r="4.4"/><circle cx="1012.0" cy="520.8" r="4.4"/><circle cx="1012.0" cy="538.4" r="4.4"/><circle cx="1012.0" cy="556.0" r="4.4"/><circle cx="1012.0" cy="573.6" r="4.4"/><circle cx="1012.0" cy="591.2" r="4.4"/><circle cx="1012.0" cy="608.8" r="4.4"/><circle cx="1012.0" cy="661.6" r="4.4"/><circle cx="1012.0" cy="679.2" r="4.4"/><circle cx="1012.0" cy="696.8" r="4.4"/><circle cx="1012.0" cy="714.4" r="4.4"/><circle cx="1029.6" cy="344.8" r="4.4"/><circle cx="1029.6" cy="362.4" r="4.4"/><circle cx="1029.6" cy="380.0" r="4.4"/><circle cx="1029.6" cy="397.6" r="4.4"/><circle cx="1029.6" cy="415.2" r="4.4"/><circle cx="1029.6" cy="432.8" r="4.4"/><circle cx="1029.6" cy="450.4" r="4.4"/><circle cx="1029.6" cy="468.0" r="4.4"/><circle cx="1029.6" cy="485.6" r="4.4"/><circle cx="1029.6" cy="503.2" r="4.4"/><circle cx="1029.6" cy="520.8" r="4.4"/><circle cx="1029.6" cy="538.4" r="4.4"/><circle cx="1029.6" cy="556.0" r="4.4"/><circle cx="1029.6" cy="573.6" r="4.4"/><circle cx="1029.6" cy="591.2" r="4.4"/><circle cx="1029.6" cy="608.8" r="4.4"/><circle cx="1029.6" cy="626.4" r="4.4"/><circle cx="1029.6" cy="644.0" r="4.4"/><circle cx="1029.6" cy="661.6" r="4.4"/><circle cx="1029.6" cy="679.2" r="4.4"/><circle cx="1029.6" cy="696.8" r="4.4"/><circle cx="1029.6" cy="714.4" r="4.4"/><circle cx="1047.2" cy="344.8" r="4.4"/><circle cx="1047.2" cy="362.4" r="4.4"/><circle cx="1047.2" cy="397.6" r="4.4"/><circle cx="1047.2" cy="415.2" r="4.4"/><circle cx="1047.2" cy="432.8" r="4.4"/><circle cx="1047.2" cy="450.4" r="4.4"/><circle cx="1047.2" cy="468.0" r="4.4"/><circle cx="1047.2" cy="485.6" r="4.4"/><circle cx="1047.2" cy="503.2" r="4.4"/><circle cx="1047.2" cy="520.8" r="4.4"/><circle cx="1047.2" cy="538.4" r="4.4"/><circle cx="1047.2" cy="556.0" r="4.4"/><circle cx="1047.2" cy="573.6" r="4.4"/><circle cx="1047.2" cy="591.2" r="4.4"/><circle cx="1047.2" cy="608.8" r="4.4"/><circle cx="1047.2" cy="626.4" r="4.4"/><circle cx="1047.2" cy="644.0" r="4.4"/><circle cx="1047.2" cy="661.6" r="4.4"/><circle cx="1047.2" cy="679.2" r="4.4"/><circle cx="1047.2" cy="696.8" r="4.4"/><circle cx="1047.2" cy="714.4" r="4.4"/><circle cx="1064.8" cy="362.4" r="4.4"/><circle cx="1064.8" cy="380.0" r="4.4"/><circle cx="1064.8" cy="397.6" r="4.4"/><circle cx="1064.8" cy="415.2" r="4.4"/><circle cx="1064.8" cy="432.8" r="4.4"/><circle cx="1064.8" cy="450.4" r="4.4"/><circle cx="1064.8" cy="468.0" r="4.4"/><circle cx="1064.8" cy="485.6" r="4.4"/><circle cx="1064.8" cy="503.2" r="4.4"/><circle cx="1064.8" cy="520.8" r="4.4"/><circle cx="1064.8" cy="538.4" r="4.4"/><circle cx="1064.8" cy="556.0" r="4.4"/><circle cx="1064.8" cy="573.6" r="4.4"/><circle cx="1064.8" cy="591.2" r="4.4"/><circle cx="1064.8" cy="608.8" r="4.4"/><circle cx="1064.8" cy="626.4" r="4.4"/><circle cx="1064.8" cy="644.0" r="4.4"/><circle cx="1064.8" cy="661.6" r="4.4"/><circle cx="1064.8" cy="679.2" r="4.4"/><circle cx="1064.8" cy="696.8" r="4.4"/><circle cx="1064.8" cy="714.4" r="4.4"/><circle cx="1082.4" cy="344.8" r="4.4"/><circle cx="1082.4" cy="362.4" r="4.4"/><circle cx="1082.4" cy="380.0" r="4.4"/><circle cx="1082.4" cy="397.6" r="4.4"/><circle cx="1082.4" cy="415.2" r="4.4"/><circle cx="1082.4" cy="432.8" r="4.4"/><circle cx="1082.4" cy="450.4" r="4.4"/><circle cx="1082.4" cy="468.0" r="4.4"/><circle cx="1082.4" cy="485.6" r="4.4"/><circle cx="1082.4" cy="503.2" r="4.4"/><circle cx="1082.4" cy="520.8" r="4.4"/><circle cx="1082.4" cy="538.4" r="4.4"/><circle cx="1082.4" cy="556.0" r="4.4"/><circle cx="1082.4" cy="573.6" r="4.4"/><circle cx="1082.4" cy="591.2" r="4.4"/><circle cx="1082.4" cy="608.8" r="4.4"/><circle cx="1082.4" cy="626.4" r="4.4"/><circle cx="1082.4" cy="644.0" r="4.4"/><circle cx="1082.4" cy="661.6" r="4.4"/><circle cx="1082.4" cy="679.2" r="4.4"/><circle cx="1082.4" cy="696.8" r="4.4"/><circle cx="1082.4" cy="714.4" r="4.4"/><circle cx="1100.0" cy="344.8" r="4.4"/><circle cx="1100.0" cy="362.4" r="4.4"/><circle cx="1100.0" cy="380.0" r="4.4"/><circle cx="1100.0" cy="397.6" r="4.4"/><circle cx="1100.0" cy="415.2" r="4.4"/><circle cx="1100.0" cy="432.8" r="4.4"/><circle cx="1100.0" cy="450.4" r="4.4"/><circle cx="1100.0" cy="468.0" r="4.4"/><circle cx="1100.0" cy="485.6" r="4.4"/><circle cx="1100.0" cy="503.2" r="4.4"/><circle cx="1100.0" cy="520.8" r="4.4"/><circle cx="1100.0" cy="538.4" r="4.4"/><circle cx="1100.0" cy="573.6" r="4.4"/><circle cx="1100.0" cy="591.2" r="4.4"/><circle cx="1100.0" cy="608.8" r="4.4"/><circle cx="1100.0" cy="626.4" r="4.4"/><circle cx="1100.0" cy="644.0" r="4.4"/><circle cx="1100.0" cy="661.6" r="4.4"/><circle cx="1100.0" cy="696.8" r="4.4"/><circle cx="1100.0" cy="714.4" r="4.4"/><circle cx="1117.6" cy="344.8" r="4.4"/><circle cx="1117.6" cy="362.4" r="4.4"/><circle cx="1117.6" cy="380.0" r="4.4"/><circle cx="1117.6" cy="397.6" r="4.4"/><circle cx="1117.6" cy="415.2" r="4.4"/><circle cx="1117.6" cy="432.8" r="4.4"/><circle cx="1117.6" cy="450.4" r="4.4"/><circle cx="1117.6" cy="468.0" r="4.4"/><circle cx="1117.6" cy="485.6" r="4.4"/><circle cx="1117.6" cy="503.2" r="4.4"/><circle cx="1117.6" cy="520.8" r="4.4"/><circle cx="1117.6" cy="538.4" r="4.4"/><circle cx="1117.6" cy="556.0" r="4.4"/><circle cx="1117.6" cy="573.6" r="4.4"/><circle cx="1117.6" cy="591.2" r="4.4"/><circle cx="1117.6" cy="608.8" r="4.4"/><circle cx="1117.6" cy="626.4" r="4.4"/><circle cx="1117.6" cy="644.0" r="4.4"/><circle cx="1117.6" cy="661.6" r="4.4"/><circle cx="1117.6" cy="679.2" r="4.4"/><circle cx="1117.6" cy="696.8" r="4.4"/><circle cx="1117.6" cy="714.4" r="4.4"/><circle cx="1135.2" cy="344.8" r="4.4"/><circle cx="1135.2" cy="362.4" r="4.4"/><circle cx="1135.2" cy="397.6" r="4.4"/><circle cx="1135.2" cy="415.2" r="4.4"/><circle cx="1135.2" cy="432.8" r="4.4"/><circle cx="1135.2" cy="450.4" r="4.4"/><circle cx="1135.2" cy="468.0" r="4.4"/><circle cx="1135.2" cy="485.6" r="4.4"/><circle cx="1135.2" cy="520.8" r="4.4"/><circle cx="1135.2" cy="538.4" r="4.4"/><circle cx="1135.2" cy="556.0" r="4.4"/><circle cx="1135.2" cy="573.6" r="4.4"/><circle cx="1135.2" cy="591.2" r="4.4"/><circle cx="1135.2" cy="608.8" r="4.4"/><circle cx="1135.2" cy="626.4" r="4.4"/><circle cx="1135.2" cy="644.0" r="4.4"/><circle cx="1135.2" cy="661.6" r="4.4"/><circle cx="1135.2" cy="679.2" r="4.4"/><circle cx="1135.2" cy="696.8" r="4.4"/><circle cx="1135.2" cy="714.4" r="4.4"/><circle cx="1152.8" cy="344.8" r="4.4"/><circle cx="1152.8" cy="362.4" r="4.4"/><circle cx="1152.8" cy="380.0" r="4.4"/><circle cx="1152.8" cy="397.6" r="4.4"/><circle cx="1152.8" cy="415.2" r="4.4"/><circle cx="1152.8" cy="432.8" r="4.4"/><circle cx="1152.8" cy="450.4" r="4.4"/><circle cx="1152.8" cy="485.6" r="4.4"/><circle cx="1152.8" cy="503.2" r="4.4"/><circle cx="1152.8" cy="520.8" r="4.4"/><circle cx="1152.8" cy="538.4" r="4.4"/><circle cx="1152.8" cy="556.0" r="4.4"/><circle cx="1152.8" cy="573.6" r="4.4"/><circle cx="1152.8" cy="591.2" r="4.4"/><circle cx="1152.8" cy="608.8" r="4.4"/><circle cx="1152.8" cy="626.4" r="4.4"/><circle cx="1152.8" cy="644.0" r="4.4"/><circle cx="1152.8" cy="661.6" r="4.4"/><circle cx="1152.8" cy="679.2" r="4.4"/><circle cx="1152.8" cy="696.8" r="4.4"/><circle cx="1152.8" cy="714.4" r="4.4"/><circle cx="1170.4" cy="344.8" r="4.4"/><circle cx="1170.4" cy="362.4" r="4.4"/><circle cx="1170.4" cy="380.0" r="4.4"/><circle cx="1170.4" cy="397.6" r="4.4"/><circle cx="1170.4" cy="415.2" r="4.4"/><circle cx="1170.4" cy="432.8" r="4.4"/><circle cx="1170.4" cy="450.4" r="4.4"/><circle cx="1170.4" cy="468.0" r="4.4"/><circle cx="1170.4" cy="485.6" r="4.4"/><circle cx="1170.4" cy="503.2" r="4.4"/><circle cx="1170.4" cy="520.8" r="4.4"/><circle cx="1170.4" cy="556.0" r="4.4"/><circle cx="1170.4" cy="573.6" r="4.4"/><circle cx="1170.4" cy="591.2" r="4.4"/><circle cx="1170.4" cy="608.8" r="4.4"/><circle cx="1170.4" cy="626.4" r="4.4"/><circle cx="1170.4" cy="644.0" r="4.4"/><circle cx="1170.4" cy="661.6" r="4.4"/><circle cx="1170.4" cy="679.2" r="4.4"/><circle cx="1170.4" cy="696.8" r="4.4"/><circle cx="1170.4" cy="714.4" r="4.4"/><circle cx="1188.0" cy="344.8" r="4.4"/><circle cx="1188.0" cy="362.4" r="4.4"/><circle cx="1188.0" cy="380.0" r="4.4"/><circle cx="1188.0" cy="397.6" r="4.4"/><circle cx="1188.0" cy="415.2" r="4.4"/><circle cx="1188.0" cy="432.8" r="4.4"/><circle cx="1188.0" cy="450.4" r="4.4"/><circle cx="1188.0" cy="468.0" r="4.4"/><circle cx="1188.0" cy="485.6" r="4.4"/><circle cx="1188.0" cy="503.2" r="4.4"/><circle cx="1188.0" cy="520.8" r="4.4"/><circle cx="1188.0" cy="538.4" r="4.4"/><circle cx="1188.0" cy="556.0" r="4.4"/><circle cx="1188.0" cy="573.6" r="4.4"/><circle cx="1188.0" cy="591.2" r="4.4"/><circle cx="1188.0" cy="608.8" r="4.4"/><circle cx="1188.0" cy="626.4" r="4.4"/><circle cx="1188.0" cy="644.0" r="4.4"/><circle cx="1188.0" cy="661.6" r="4.4"/><circle cx="1188.0" cy="679.2" r="4.4"/><circle cx="1188.0" cy="696.8" r="4.4"/><circle cx="1188.0" cy="714.4" r="4.4"/><circle cx="1205.6" cy="344.8" r="4.4"/><circle cx="1205.6" cy="362.4" r="4.4"/><circle cx="1205.6" cy="380.0" r="4.4"/><circle cx="1205.6" cy="397.6" r="4.4"/><circle cx="1205.6" cy="432.8" r="4.4"/><circle cx="1205.6" cy="450.4" r="4.4"/><circle cx="1205.6" cy="468.0" r="4.4"/><circle cx="1205.6" cy="485.6" r="4.4"/><circle cx="1205.6" cy="503.2" r="4.4"/><circle cx="1205.6" cy="520.8" r="4.4"/><circle cx="1205.6" cy="538.4" r="4.4"/><circle cx="1205.6" cy="556.0" r="4.4"/><circle cx="1205.6" cy="573.6" r="4.4"/><circle cx="1205.6" cy="591.2" r="4.4"/><circle cx="1205.6" cy="608.8" r="4.4"/><circle cx="1205.6" cy="626.4" r="4.4"/><circle cx="1205.6" cy="644.0" r="4.4"/><circle cx="1205.6" cy="661.6" r="4.4"/><circle cx="1205.6" cy="679.2" r="4.4"/><circle cx="1205.6" cy="696.8" r="4.4"/><circle cx="1205.6" cy="714.4" r="4.4"/><circle cx="1223.2" cy="344.8" r="4.4"/><circle cx="1223.2" cy="362.4" r="4.4"/><circle cx="1223.2" cy="380.0" r="4.4"/><circle cx="1223.2" cy="397.6" r="4.4"/><circle cx="1223.2" cy="415.2" r="4.4"/><circle cx="1223.2" cy="432.8" r="4.4"/><circle cx="1223.2" cy="450.4" r="4.4"/><circle cx="1223.2" cy="468.0" r="4.4"/><circle cx="1223.2" cy="485.6" r="4.4"/><circle cx="1223.2" cy="503.2" r="4.4"/><circle cx="1223.2" cy="520.8" r="4.4"/><circle cx="1223.2" cy="538.4" r="4.4"/><circle cx="1223.2" cy="556.0" r="4.4"/><circle cx="1223.2" cy="573.6" r="4.4"/><circle cx="1223.2" cy="591.2" r="4.4"/><circle cx="1223.2" cy="608.8" r="4.4"/><circle cx="1223.2" cy="626.4" r="4.4"/><circle cx="1223.2" cy="644.0" r="4.4"/><circle cx="1223.2" cy="661.6" r="4.4"/><circle cx="1223.2" cy="679.2" r="4.4"/><circle cx="1223.2" cy="696.8" r="4.4"/><circle cx="1223.2" cy="714.4" r="4.4"/><circle cx="1240.8" cy="344.8" r="4.4"/><circle cx="1240.8" cy="362.4" r="4.4"/><circle cx="1240.8" cy="380.0" r="4.4"/><circle cx="1240.8" cy="397.6" r="4.4"/><circle cx="1240.8" cy="415.2" r="4.4"/><circle cx="1240.8" cy="432.8" r="4.4"/><circle cx="1240.8" cy="450.4" r="4.4"/><circle cx="1240.8" cy="485.6" r="4.4"/><circle cx="1240.8" cy="503.2" r="4.4"/><circle cx="1240.8" cy="520.8" r="4.4"/><circle cx="1240.8" cy="538.4" r="4.4"/><circle cx="1240.8" cy="556.0" r="4.4"/><circle cx="1240.8" cy="573.6" r="4.4"/><circle cx="1240.8" cy="591.2" r="4.4"/><circle cx="1240.8" cy="608.8" r="4.4"/><circle cx="1240.8" cy="644.0" r="4.4"/><circle cx="1240.8" cy="679.2" r="4.4"/><circle cx="1240.8" cy="696.8" r="4.4"/><circle cx="1240.8" cy="714.4" r="4.4"/><circle cx="1258.4" cy="344.8" r="4.4"/><circle cx="1258.4" cy="362.4" r="4.4"/><circle cx="1258.4" cy="380.0" r="4.4"/><circle cx="1258.4" cy="397.6" r="4.4"/><circle cx="1258.4" cy="415.2" r="4.4"/><circle cx="1258.4" cy="432.8" r="4.4"/><circle cx="1258.4" cy="450.4" r="4.4"/><circle cx="1258.4" cy="468.0" r="4.4"/><circle cx="1258.4" cy="485.6" r="4.4"/><circle cx="1258.4" cy="503.2" r="4.4"/><circle cx="1258.4" cy="520.8" r="4.4"/><circle cx="1258.4" cy="538.4" r="4.4"/><circle cx="1258.4" cy="556.0" r="4.4"/><circle cx="1258.4" cy="573.6" r="4.4"/><circle cx="1258.4" cy="591.2" r="4.4"/><circle cx="1258.4" cy="608.8" r="4.4"/><circle cx="1258.4" cy="626.4" r="4.4"/><circle cx="1258.4" cy="644.0" r="4.4"/><circle cx="1258.4" cy="661.6" r="4.4"/><circle cx="1258.4" cy="679.2" r="4.4"/><circle cx="1258.4" cy="696.8" r="4.4"/><circle cx="1258.4" cy="714.4" r="4.4"/><circle cx="1276.0" cy="344.8" r="4.4"/><circle cx="1276.0" cy="362.4" r="4.4"/><circle cx="1276.0" cy="380.0" r="4.4"/><circle cx="1276.0" cy="397.6" r="4.4"/><circle cx="1276.0" cy="415.2" r="4.4"/><circle cx="1276.0" cy="432.8" r="4.4"/><circle cx="1276.0" cy="450.4" r="4.4"/><circle cx="1276.0" cy="468.0" r="4.4"/><circle cx="1276.0" cy="520.8" r="4.4"/><circle cx="1276.0" cy="538.4" r="4.4"/><circle cx="1276.0" cy="556.0" r="4.4"/><circle cx="1276.0" cy="573.6" r="4.4"/><circle cx="1276.0" cy="591.2" r="4.4"/><circle cx="1276.0" cy="608.8" r="4.4"/><circle cx="1276.0" cy="626.4" r="4.4"/><circle cx="1276.0" cy="644.0" r="4.4"/><circle cx="1276.0" cy="661.6" r="4.4"/><circle cx="1276.0" cy="679.2" r="4.4"/><circle cx="1276.0" cy="696.8" r="4.4"/><circle cx="1276.0" cy="714.4" r="4.4"/><circle cx="1293.6" cy="344.8" r="4.4"/><circle cx="1293.6" cy="362.4" r="4.4"/><circle cx="1293.6" cy="380.0" r="4.4"/><circle cx="1293.6" cy="397.6" r="4.4"/><circle cx="1293.6" cy="415.2" r="4.4"/><circle cx="1293.6" cy="432.8" r="4.4"/><circle cx="1293.6" cy="450.4" r="4.4"/><circle cx="1293.6" cy="468.0" r="4.4"/><circle cx="1293.6" cy="485.6" r="4.4"/><circle cx="1293.6" cy="503.2" r="4.4"/><circle cx="1293.6" cy="520.8" r="4.4"/><circle cx="1293.6" cy="538.4" r="4.4"/><circle cx="1293.6" cy="573.6" r="4.4"/><circle cx="1293.6" cy="591.2" r="4.4"/><circle cx="1293.6" cy="608.8" r="4.4"/><circle cx="1293.6" cy="626.4" r="4.4"/><circle cx="1293.6" cy="644.0" r="4.4"/><circle cx="1293.6" cy="661.6" r="4.4"/><circle cx="1293.6" cy="679.2" r="4.4"/><circle cx="1293.6" cy="696.8" r="4.4"/><circle cx="1293.6" cy="714.4" r="4.4"/><circle cx="1311.2" cy="344.8" r="4.4"/><circle cx="1311.2" cy="362.4" r="4.4"/><circle cx="1311.2" cy="380.0" r="4.4"/><circle cx="1311.2" cy="397.6" r="4.4"/><circle cx="1311.2" cy="415.2" r="4.4"/><circle cx="1311.2" cy="432.8" r="4.4"/><circle cx="1311.2" cy="450.4" r="4.4"/><circle cx="1311.2" cy="468.0" r="4.4"/><circle cx="1311.2" cy="485.6" r="4.4"/><circle cx="1311.2" cy="503.2" r="4.4"/><circle cx="1311.2" cy="520.8" r="4.4"/><circle cx="1311.2" cy="538.4" r="4.4"/><circle cx="1311.2" cy="556.0" r="4.4"/><circle cx="1311.2" cy="573.6" r="4.4"/><circle cx="1311.2" cy="591.2" r="4.4"/><circle cx="1311.2" cy="608.8" r="4.4"/><circle cx="1311.2" cy="626.4" r="4.4"/><circle cx="1311.2" cy="661.6" r="4.4"/><circle cx="1311.2" cy="679.2" r="4.4"/><circle cx="1311.2" cy="696.8" r="4.4"/><circle cx="1311.2" cy="714.4" r="4.4"/><circle cx="1328.8" cy="344.8" r="4.4"/><circle cx="1328.8" cy="362.4" r="4.4"/><circle cx="1328.8" cy="380.0" r="4.4"/><circle cx="1328.8" cy="397.6" r="4.4"/><circle cx="1328.8" cy="415.2" r="4.4"/><circle cx="1328.8" cy="432.8" r="4.4"/><circle cx="1328.8" cy="450.4" r="4.4"/><circle cx="1328.8" cy="468.0" r="4.4"/><circle cx="1328.8" cy="503.2" r="4.4"/><circle cx="1328.8" cy="520.8" r="4.4"/><circle cx="1328.8" cy="538.4" r="4.4"/><circle cx="1328.8" cy="556.0" r="4.4"/><circle cx="1328.8" cy="573.6" r="4.4"/><circle cx="1328.8" cy="591.2" r="4.4"/><circle cx="1328.8" cy="608.8" r="4.4"/><circle cx="1328.8" cy="626.4" r="4.4"/><circle cx="1328.8" cy="644.0" r="4.4"/><circle cx="1328.8" cy="661.6" r="4.4"/><circle cx="1328.8" cy="679.2" r="4.4"/><circle cx="1328.8" cy="696.8" r="4.4"/><circle cx="1328.8" cy="714.4" r="4.4"/><circle cx="1346.4" cy="344.8" r="4.4"/><circle cx="1346.4" cy="362.4" r="4.4"/><circle cx="1346.4" cy="397.6" r="4.4"/><circle cx="1346.4" cy="415.2" r="4.4"/><circle cx="1346.4" cy="432.8" r="4.4"/><circle cx="1346.4" cy="450.4" r="4.4"/><circle cx="1346.4" cy="468.0" r="4.4"/><circle cx="1346.4" cy="485.6" r="4.4"/><circle cx="1346.4" cy="503.2" r="4.4"/><circle cx="1346.4" cy="520.8" r="4.4"/><circle cx="1346.4" cy="538.4" r="4.4"/><circle cx="1346.4" cy="556.0" r="4.4"/><circle cx="1346.4" cy="573.6" r="4.4"/><circle cx="1346.4" cy="591.2" r="4.4"/><circle cx="1346.4" cy="608.8" r="4.4"/><circle cx="1346.4" cy="626.4" r="4.4"/><circle cx="1346.4" cy="644.0" r="4.4"/><circle cx="1346.4" cy="661.6" r="4.4"/><circle cx="1346.4" cy="679.2" r="4.4"/><circle cx="1346.4" cy="696.8" r="4.4"/><circle cx="1346.4" cy="714.4" r="4.4"/><circle cx="1364.0" cy="344.8" r="4.4"/><circle cx="1364.0" cy="380.0" r="4.4"/><circle cx="1364.0" cy="397.6" r="4.4"/><circle cx="1364.0" cy="415.2" r="4.4"/><circle cx="1364.0" cy="432.8" r="4.4"/><circle cx="1364.0" cy="450.4" r="4.4"/><circle cx="1364.0" cy="468.0" r="4.4"/><circle cx="1364.0" cy="485.6" r="4.4"/><circle cx="1364.0" cy="503.2" r="4.4"/><circle cx="1364.0" cy="520.8" r="4.4"/><circle cx="1364.0" cy="538.4" r="4.4"/><circle cx="1364.0" cy="556.0" r="4.4"/><circle cx="1364.0" cy="573.6" r="4.4"/><circle cx="1364.0" cy="591.2" r="4.4"/><circle cx="1364.0" cy="608.8" r="4.4"/><circle cx="1364.0" cy="626.4" r="4.4"/><circle cx="1364.0" cy="644.0" r="4.4"/><circle cx="1364.0" cy="661.6" r="4.4"/><circle cx="1364.0" cy="679.2" r="4.4"/><circle cx="1364.0" cy="696.8" r="4.4"/><circle cx="1364.0" cy="714.4" r="4.4"/><circle cx="1381.6" cy="344.8" r="4.4"/><circle cx="1381.6" cy="362.4" r="4.4"/><circle cx="1381.6" cy="380.0" r="4.4"/><circle cx="1381.6" cy="397.6" r="4.4"/><circle cx="1381.6" cy="415.2" r="4.4"/><circle cx="1381.6" cy="432.8" r="4.4"/><circle cx="1381.6" cy="450.4" r="4.4"/><circle cx="1381.6" cy="468.0" r="4.4"/><circle cx="1381.6" cy="485.6" r="4.4"/><circle cx="1381.6" cy="503.2" r="4.4"/><circle cx="1381.6" cy="520.8" r="4.4"/><circle cx="1381.6" cy="538.4" r="4.4"/><circle cx="1381.6" cy="556.0" r="4.4"/><circle cx="1381.6" cy="573.6" r="4.4"/><circle cx="1381.6" cy="591.2" r="4.4"/><circle cx="1381.6" cy="608.8" r="4.4"/><circle cx="1381.6" cy="644.0" r="4.4"/><circle cx="1381.6" cy="661.6" r="4.4"/><circle cx="1381.6" cy="679.2" r="4.4"/><circle cx="1381.6" cy="696.8" r="4.4"/><circle cx="1381.6" cy="714.4" r="4.4"/><circle cx="1399.2" cy="344.8" r="4.4"/><circle cx="1399.2" cy="362.4" r="4.4"/><circle cx="1399.2" cy="380.0" r="4.4"/><circle cx="1399.2" cy="397.6" r="4.4"/><circle cx="1399.2" cy="415.2" r="4.4"/><circle cx="1399.2" cy="432.8" r="4.4"/><circle cx="1399.2" cy="468.0" r="4.4"/><circle cx="1399.2" cy="485.6" r="4.4"/><circle cx="1399.2" cy="503.2" r="4.4"/><circle cx="1399.2" cy="520.8" r="4.4"/><circle cx="1399.2" cy="538.4" r="4.4"/><circle cx="1399.2" cy="556.0" r="4.4"/><circle cx="1399.2" cy="573.6" r="4.4"/><circle cx="1399.2" cy="591.2" r="4.4"/><circle cx="1399.2" cy="608.8" r="4.4"/><circle cx="1399.2" cy="626.4" r="4.4"/><circle cx="1399.2" cy="661.6" r="4.4"/><circle cx="1399.2" cy="679.2" r="4.4"/><circle cx="1399.2" cy="696.8" r="4.4"/><circle cx="1399.2" cy="714.4" r="4.4"/><circle cx="1416.8" cy="344.8" r="4.4"/><circle cx="1416.8" cy="362.4" r="4.4"/><circle cx="1416.8" cy="380.0" r="4.4"/><circle cx="1416.8" cy="397.6" r="4.4"/><circle cx="1416.8" cy="415.2" r="4.4"/><circle cx="1416.8" cy="432.8" r="4.4"/><circle cx="1416.8" cy="450.4" r="4.4"/><circle cx="1416.8" cy="468.0" r="4.4"/><circle cx="1416.8" cy="485.6" r="4.4"/><circle cx="1416.8" cy="503.2" r="4.4"/><circle cx="1416.8" cy="520.8" r="4.4"/><circle cx="1416.8" cy="538.4" r="4.4"/><circle cx="1416.8" cy="556.0" r="4.4"/><circle cx="1416.8" cy="573.6" r="4.4"/><circle cx="1416.8" cy="591.2" r="4.4"/><circle cx="1416.8" cy="608.8" r="4.4"/><circle cx="1416.8" cy="626.4" r="4.4"/><circle cx="1416.8" cy="644.0" r="4.4"/><circle cx="1416.8" cy="661.6" r="4.4"/><circle cx="1416.8" cy="679.2" r="4.4"/><circle cx="1416.8" cy="696.8" r="4.4"/><circle cx="1416.8" cy="714.4" r="4.4"/><circle cx="1434.4" cy="344.8" r="4.4"/><circle cx="1434.4" cy="362.4" r="4.4"/><circle cx="1434.4" cy="380.0" r="4.4"/><circle cx="1434.4" cy="397.6" r="4.4"/><circle cx="1434.4" cy="415.2" r="4.4"/><circle cx="1434.4" cy="432.8" r="4.4"/><circle cx="1434.4" cy="450.4" r="4.4"/><circle cx="1434.4" cy="468.0" r="4.4"/><circle cx="1434.4" cy="485.6" r="4.4"/><circle cx="1434.4" cy="503.2" r="4.4"/><circle cx="1434.4" cy="520.8" r="4.4"/><circle cx="1434.4" cy="538.4" r="4.4"/><circle cx="1434.4" cy="556.0" r="4.4"/><circle cx="1434.4" cy="573.6" r="4.4"/><circle cx="1434.4" cy="591.2" r="4.4"/><circle cx="1434.4" cy="608.8" r="4.4"/><circle cx="1434.4" cy="626.4" r="4.4"/><circle cx="1434.4" cy="644.0" r="4.4"/><circle cx="1434.4" cy="679.2" r="4.4"/><circle cx="1434.4" cy="696.8" r="4.4"/><circle cx="1434.4" cy="714.4" r="4.4"/><circle cx="1452.0" cy="344.8" r="4.4"/><circle cx="1452.0" cy="362.4" r="4.4"/><circle cx="1452.0" cy="380.0" r="4.4"/><circle cx="1452.0" cy="397.6" r="4.4"/><circle cx="1452.0" cy="415.2" r="4.4"/><circle cx="1452.0" cy="432.8" r="4.4"/><circle cx="1452.0" cy="450.4" r="4.4"/><circle cx="1452.0" cy="468.0" r="4.4"/><circle cx="1452.0" cy="485.6" r="4.4"/><circle cx="1452.0" cy="520.8" r="4.4"/><circle cx="1452.0" cy="538.4" r="4.4"/><circle cx="1452.0" cy="556.0" r="4.4"/><circle cx="1452.0" cy="573.6" r="4.4"/><circle cx="1452.0" cy="591.2" r="4.4"/><circle cx="1452.0" cy="608.8" r="4.4"/><circle cx="1452.0" cy="644.0" r="4.4"/><circle cx="1452.0" cy="661.6" r="4.4"/><circle cx="1452.0" cy="679.2" r="4.4"/><circle cx="1452.0" cy="696.8" r="4.4"/><circle cx="1452.0" cy="714.4" r="4.4"/><circle cx="1469.6" cy="344.8" r="4.4"/><circle cx="1469.6" cy="362.4" r="4.4"/><circle cx="1469.6" cy="380.0" r="4.4"/><circle cx="1469.6" cy="397.6" r="4.4"/><circle cx="1469.6" cy="415.2" r="4.4"/><circle cx="1469.6" cy="432.8" r="4.4"/><circle cx="1469.6" cy="450.4" r="4.4"/><circle cx="1469.6" cy="468.0" r="4.4"/><circle cx="1469.6" cy="503.2" r="4.4"/><circle cx="1469.6" cy="520.8" r="4.4"/><circle cx="1469.6" cy="538.4" r="4.4"/><circle cx="1469.6" cy="556.0" r="4.4"/><circle cx="1469.6" cy="573.6" r="4.4"/><circle cx="1469.6" cy="591.2" r="4.4"/><circle cx="1469.6" cy="608.8" r="4.4"/><circle cx="1469.6" cy="626.4" r="4.4"/><circle cx="1469.6" cy="644.0" r="4.4"/><circle cx="1469.6" cy="661.6" r="4.4"/><circle cx="1469.6" cy="679.2" r="4.4"/><circle cx="1469.6" cy="696.8" r="4.4"/><circle cx="1469.6" cy="714.4" r="4.4"/><circle cx="1487.2" cy="344.8" r="4.4"/><circle cx="1487.2" cy="362.4" r="4.4"/><circle cx="1487.2" cy="380.0" r="4.4"/><circle cx="1487.2" cy="397.6" r="4.4"/><circle cx="1487.2" cy="415.2" r="4.4"/><circle cx="1487.2" cy="432.8" r="4.4"/><circle cx="1487.2" cy="450.4" r="4.4"/><circle cx="1487.2" cy="468.0" r="4.4"/><circle cx="1487.2" cy="485.6" r="4.4"/><circle cx="1487.2" cy="520.8" r="4.4"/><circle cx="1487.2" cy="538.4" r="4.4"/><circle cx="1487.2" cy="556.0" r="4.4"/><circle cx="1487.2" cy="573.6" r="4.4"/><circle cx="1487.2" cy="591.2" r="4.4"/><circle cx="1487.2" cy="608.8" r="4.4"/><circle cx="1487.2" cy="626.4" r="4.4"/><circle cx="1487.2" cy="644.0" r="4.4"/><circle cx="1487.2" cy="661.6" r="4.4"/><circle cx="1487.2" cy="679.2" r="4.4"/><circle cx="1487.2" cy="696.8" r="4.4"/><circle cx="1487.2" cy="714.4" r="4.4"/><circle cx="1504.8" cy="344.8" r="4.4"/><circle cx="1504.8" cy="362.4" r="4.4"/><circle cx="1504.8" cy="380.0" r="4.4"/><circle cx="1504.8" cy="397.6" r="4.4"/><circle cx="1504.8" cy="432.8" r="4.4"/><circle cx="1504.8" cy="450.4" r="4.4"/><circle cx="1504.8" cy="485.6" r="4.4"/><circle cx="1504.8" cy="503.2" r="4.4"/><circle cx="1504.8" cy="520.8" r="4.4"/><circle cx="1504.8" cy="538.4" r="4.4"/><circle cx="1504.8" cy="556.0" r="4.4"/><circle cx="1504.8" cy="573.6" r="4.4"/><circle cx="1504.8" cy="591.2" r="4.4"/><circle cx="1504.8" cy="608.8" r="4.4"/><circle cx="1504.8" cy="626.4" r="4.4"/><circle cx="1504.8" cy="661.6" r="4.4"/><circle cx="1504.8" cy="679.2" r="4.4"/><circle cx="1504.8" cy="714.4" r="4.4"/><circle cx="1522.4" cy="344.8" r="4.4"/><circle cx="1522.4" cy="362.4" r="4.4"/><circle cx="1522.4" cy="380.0" r="4.4"/><circle cx="1522.4" cy="397.6" r="4.4"/><circle cx="1522.4" cy="415.2" r="4.4"/><circle cx="1522.4" cy="432.8" r="4.4"/><circle cx="1522.4" cy="450.4" r="4.4"/><circle cx="1522.4" cy="468.0" r="4.4"/><circle cx="1522.4" cy="485.6" r="4.4"/><circle cx="1522.4" cy="538.4" r="4.4"/><circle cx="1522.4" cy="556.0" r="4.4"/><circle cx="1522.4" cy="573.6" r="4.4"/><circle cx="1522.4" cy="591.2" r="4.4"/><circle cx="1522.4" cy="608.8" r="4.4"/><circle cx="1522.4" cy="626.4" r="4.4"/><circle cx="1522.4" cy="644.0" r="4.4"/><circle cx="1522.4" cy="661.6" r="4.4"/><circle cx="1522.4" cy="679.2" r="4.4"/><circle cx="1522.4" cy="714.4" r="4.4"/><circle cx="1540.0" cy="344.8" r="4.4"/><circle cx="1540.0" cy="362.4" r="4.4"/><circle cx="1540.0" cy="380.0" r="4.4"/><circle cx="1540.0" cy="397.6" r="4.4"/><circle cx="1540.0" cy="415.2" r="4.4"/><circle cx="1540.0" cy="432.8" r="4.4"/><circle cx="1540.0" cy="450.4" r="4.4"/><circle cx="1540.0" cy="468.0" r="4.4"/><circle cx="1540.0" cy="485.6" r="4.4"/><circle cx="1540.0" cy="503.2" r="4.4"/><circle cx="1540.0" cy="520.8" r="4.4"/><circle cx="1540.0" cy="538.4" r="4.4"/><circle cx="1540.0" cy="556.0" r="4.4"/><circle cx="1540.0" cy="573.6" r="4.4"/><circle cx="1540.0" cy="591.2" r="4.4"/><circle cx="1540.0" cy="608.8" r="4.4"/><circle cx="1540.0" cy="626.4" r="4.4"/><circle cx="1540.0" cy="644.0" r="4.4"/><circle cx="1540.0" cy="661.6" r="4.4"/><circle cx="1540.0" cy="679.2" r="4.4"/><circle cx="1540.0" cy="696.8" r="4.4"/><circle cx="1540.0" cy="714.4" r="4.4"/><circle cx="1557.6" cy="344.8" r="4.4"/><circle cx="1557.6" cy="362.4" r="4.4"/><circle cx="1557.6" cy="380.0" r="4.4"/><circle cx="1557.6" cy="397.6" r="4.4"/><circle cx="1557.6" cy="415.2" r="4.4"/><circle cx="1557.6" cy="432.8" r="4.4"/><circle cx="1557.6" cy="450.4" r="4.4"/><circle cx="1557.6" cy="468.0" r="4.4"/><circle cx="1557.6" cy="485.6" r="4.4"/><circle cx="1557.6" cy="503.2" r="4.4"/><circle cx="1557.6" cy="520.8" r="4.4"/><circle cx="1557.6" cy="538.4" r="4.4"/><circle cx="1557.6" cy="556.0" r="4.4"/><circle cx="1557.6" cy="573.6" r="4.4"/><circle cx="1557.6" cy="591.2" r="4.4"/><circle cx="1557.6" cy="608.8" r="4.4"/><circle cx="1557.6" cy="626.4" r="4.4"/><circle cx="1557.6" cy="644.0" r="4.4"/><circle cx="1557.6" cy="661.6" r="4.4"/><circle cx="1557.6" cy="679.2" r="4.4"/><circle cx="1557.6" cy="696.8" r="4.4"/><circle cx="1557.6" cy="714.4" r="4.4"/><circle cx="1575.2" cy="344.8" r="4.4"/><circle cx="1575.2" cy="362.4" r="4.4"/><circle cx="1575.2" cy="397.6" r="4.4"/><circle cx="1575.2" cy="415.2" r="4.4"/><circle cx="1575.2" cy="432.8" r="4.4"/><circle cx="1575.2" cy="450.4" r="4.4"/><circle cx="1575.2" cy="468.0" r="4.4"/><circle cx="1575.2" cy="485.6" r="4.4"/><circle cx="1575.2" cy="503.2" r="4.4"/><circle cx="1575.2" cy="520.8" r="4.4"/><circle cx="1575.2" cy="538.4" r="4.4"/><circle cx="1575.2" cy="556.0" r="4.4"/><circle cx="1575.2" cy="573.6" r="4.4"/><circle cx="1575.2" cy="591.2" r="4.4"/><circle cx="1575.2" cy="608.8" r="4.4"/><circle cx="1575.2" cy="626.4" r="4.4"/><circle cx="1575.2" cy="644.0" r="4.4"/><circle cx="1575.2" cy="661.6" r="4.4"/><circle cx="1575.2" cy="679.2" r="4.4"/><circle cx="1575.2" cy="696.8" r="4.4"/><circle cx="1592.8" cy="362.4" r="4.4"/><circle cx="1592.8" cy="380.0" r="4.4"/><circle cx="1592.8" cy="397.6" r="4.4"/><circle cx="1592.8" cy="415.2" r="4.4"/><circle cx="1592.8" cy="432.8" r="4.4"/><circle cx="1592.8" cy="450.4" r="4.4"/><circle cx="1592.8" cy="468.0" r="4.4"/><circle cx="1592.8" cy="485.6" r="4.4"/><circle cx="1592.8" cy="503.2" r="4.4"/><circle cx="1592.8" cy="520.8" r="4.4"/><circle cx="1592.8" cy="538.4" r="4.4"/><circle cx="1592.8" cy="556.0" r="4.4"/><circle cx="1592.8" cy="573.6" r="4.4"/><circle cx="1592.8" cy="591.2" r="4.4"/><circle cx="1592.8" cy="608.8" r="4.4"/><circle cx="1592.8" cy="626.4" r="4.4"/><circle cx="1592.8" cy="644.0" r="4.4"/><circle cx="1592.8" cy="661.6" r="4.4"/><circle cx="1592.8" cy="679.2" r="4.4"/><circle cx="1592.8" cy="696.8" r="4.4"/><circle cx="1592.8" cy="714.4" r="4.4"/><circle cx="1610.4" cy="344.8" r="4.4"/><circle cx="1610.4" cy="362.4" r="4.4"/><circle cx="1610.4" cy="380.0" r="4.4"/><circle cx="1610.4" cy="397.6" r="4.4"/><circle cx="1610.4" cy="415.2" r="4.4"/><circle cx="1610.4" cy="432.8" r="4.4"/><circle cx="1610.4" cy="450.4" r="4.4"/><circle cx="1610.4" cy="468.0" r="4.4"/><circle cx="1610.4" cy="485.6" r="4.4"/><circle cx="1610.4" cy="503.2" r="4.4"/><circle cx="1610.4" cy="520.8" r="4.4"/><circle cx="1610.4" cy="538.4" r="4.4"/><circle cx="1610.4" cy="556.0" r="4.4"/><circle cx="1610.4" cy="573.6" r="4.4"/><circle cx="1610.4" cy="591.2" r="4.4"/><circle cx="1610.4" cy="608.8" r="4.4"/><circle cx="1610.4" cy="626.4" r="4.4"/><circle cx="1610.4" cy="644.0" r="4.4"/><circle cx="1610.4" cy="661.6" r="4.4"/><circle cx="1610.4" cy="679.2" r="4.4"/><circle cx="1610.4" cy="696.8" r="4.4"/><circle cx="1610.4" cy="714.4" r="4.4"/><circle cx="1628.0" cy="344.8" r="4.4"/><circle cx="1628.0" cy="380.0" r="4.4"/><circle cx="1628.0" cy="397.6" r="4.4"/><circle cx="1628.0" cy="415.2" r="4.4"/><circle cx="1628.0" cy="432.8" r="4.4"/><circle cx="1628.0" cy="450.4" r="4.4"/><circle cx="1628.0" cy="468.0" r="4.4"/><circle cx="1628.0" cy="485.6" r="4.4"/><circle cx="1628.0" cy="503.2" r="4.4"/><circle cx="1628.0" cy="520.8" r="4.4"/><circle cx="1628.0" cy="538.4" r="4.4"/><circle cx="1628.0" cy="556.0" r="4.4"/><circle cx="1628.0" cy="573.6" r="4.4"/><circle cx="1628.0" cy="591.2" r="4.4"/><circle cx="1628.0" cy="608.8" r="4.4"/><circle cx="1628.0" cy="626.4" r="4.4"/><circle cx="1628.0" cy="644.0" r="4.4"/><circle cx="1628.0" cy="661.6" r="4.4"/><circle cx="1628.0" cy="679.2" r="4.4"/><circle cx="1628.0" cy="696.8" r="4.4"/><circle cx="1628.0" cy="714.4" r="4.4"/><circle cx="1645.6" cy="344.8" r="4.4"/><circle cx="1645.6" cy="362.4" r="4.4"/><circle cx="1645.6" cy="380.0" r="4.4"/><circle cx="1645.6" cy="397.6" r="4.4"/><circle cx="1645.6" cy="415.2" r="4.4"/><circle cx="1645.6" cy="432.8" r="4.4"/><circle cx="1645.6" cy="450.4" r="4.4"/><circle cx="1645.6" cy="468.0" r="4.4"/><circle cx="1645.6" cy="485.6" r="4.4"/><circle cx="1645.6" cy="503.2" r="4.4"/><circle cx="1645.6" cy="520.8" r="4.4"/><circle cx="1645.6" cy="538.4" r="4.4"/><circle cx="1645.6" cy="556.0" r="4.4"/><circle cx="1645.6" cy="573.6" r="4.4"/><circle cx="1645.6" cy="591.2" r="4.4"/><circle cx="1645.6" cy="626.4" r="4.4"/><circle cx="1645.6" cy="644.0" r="4.4"/><circle cx="1645.6" cy="661.6" r="4.4"/><circle cx="1645.6" cy="679.2" r="4.4"/><circle cx="1645.6" cy="696.8" r="4.4"/><circle cx="1663.2" cy="344.8" r="4.4"/><circle cx="1663.2" cy="362.4" r="4.4"/><circle cx="1663.2" cy="380.0" r="4.4"/><circle cx="1663.2" cy="397.6" r="4.4"/><circle cx="1663.2" cy="432.8" r="4.4"/><circle cx="1663.2" cy="450.4" r="4.4"/><circle cx="1663.2" cy="468.0" r="4.4"/><circle cx="1663.2" cy="485.6" r="4.4"/><circle cx="1663.2" cy="503.2" r="4.4"/><circle cx="1663.2" cy="520.8" r="4.4"/><circle cx="1663.2" cy="538.4" r="4.4"/><circle cx="1663.2" cy="556.0" r="4.4"/><circle cx="1663.2" cy="573.6" r="4.4"/><circle cx="1663.2" cy="591.2" r="4.4"/><circle cx="1663.2" cy="608.8" r="4.4"/><circle cx="1663.2" cy="626.4" r="4.4"/><circle cx="1663.2" cy="644.0" r="4.4"/><circle cx="1663.2" cy="661.6" r="4.4"/><circle cx="1663.2" cy="679.2" r="4.4"/><circle cx="1663.2" cy="696.8" r="4.4"/><circle cx="1663.2" cy="714.4" r="4.4"/><circle cx="1680.8" cy="344.8" r="4.4"/><circle cx="1680.8" cy="362.4" r="4.4"/><circle cx="1680.8" cy="380.0" r="4.4"/><circle cx="1680.8" cy="397.6" r="4.4"/><circle cx="1680.8" cy="415.2" r="4.4"/><circle cx="1680.8" cy="432.8" r="4.4"/><circle cx="1680.8" cy="450.4" r="4.4"/><circle cx="1680.8" cy="468.0" r="4.4"/><circle cx="1680.8" cy="485.6" r="4.4"/><circle cx="1680.8" cy="503.2" r="4.4"/><circle cx="1680.8" cy="520.8" r="4.4"/><circle cx="1680.8" cy="538.4" r="4.4"/><circle cx="1680.8" cy="556.0" r="4.4"/><circle cx="1680.8" cy="573.6" r="4.4"/><circle cx="1680.8" cy="591.2" r="4.4"/><circle cx="1680.8" cy="608.8" r="4.4"/><circle cx="1680.8" cy="626.4" r="4.4"/><circle cx="1680.8" cy="644.0" r="4.4"/><circle cx="1680.8" cy="661.6" r="4.4"/><circle cx="1680.8" cy="679.2" r="4.4"/><circle cx="1680.8" cy="696.8" r="4.4"/><circle cx="1680.8" cy="714.4" r="4.4"/><circle cx="1698.4" cy="344.8" r="4.4"/><circle cx="1698.4" cy="362.4" r="4.4"/><circle cx="1698.4" cy="380.0" r="4.4"/><circle cx="1698.4" cy="397.6" r="4.4"/><circle cx="1698.4" cy="415.2" r="4.4"/><circle cx="1698.4" cy="432.8" r="4.4"/><circle cx="1698.4" cy="450.4" r="4.4"/><circle cx="1698.4" cy="485.6" r="4.4"/><circle cx="1698.4" cy="503.2" r="4.4"/><circle cx="1698.4" cy="520.8" r="4.4"/><circle cx="1698.4" cy="573.6" r="4.4"/><circle cx="1698.4" cy="608.8" r="4.4"/><circle cx="1698.4" cy="626.4" r="4.4"/><circle cx="1698.4" cy="644.0" r="4.4"/><circle cx="1698.4" cy="661.6" r="4.4"/><circle cx="1698.4" cy="679.2" r="4.4"/><circle cx="1698.4" cy="696.8" r="4.4"/><circle cx="1698.4" cy="714.4" r="4.4"/><circle cx="1716.0" cy="344.8" r="4.4"/><circle cx="1716.0" cy="362.4" r="4.4"/><circle cx="1716.0" cy="380.0" r="4.4"/><circle cx="1716.0" cy="397.6" r="4.4"/><circle cx="1716.0" cy="415.2" r="4.4"/><circle cx="1716.0" cy="432.8" r="4.4"/><circle cx="1716.0" cy="450.4" r="4.4"/><circle cx="1716.0" cy="468.0" r="4.4"/><circle cx="1716.0" cy="485.6" r="4.4"/><circle cx="1716.0" cy="503.2" r="4.4"/><circle cx="1716.0" cy="520.8" r="4.4"/><circle cx="1716.0" cy="538.4" r="4.4"/><circle cx="1716.0" cy="573.6" r="4.4"/><circle cx="1716.0" cy="591.2" r="4.4"/><circle cx="1716.0" cy="608.8" r="4.4"/><circle cx="1716.0" cy="626.4" r="4.4"/><circle cx="1716.0" cy="644.0" r="4.4"/><circle cx="1716.0" cy="661.6" r="4.4"/><circle cx="1716.0" cy="679.2" r="4.4"/><circle cx="1716.0" cy="696.8" r="4.4"/><circle cx="1716.0" cy="714.4" r="4.4"/><circle cx="1733.6" cy="344.8" r="4.4"/><circle cx="1733.6" cy="362.4" r="4.4"/><circle cx="1733.6" cy="380.0" r="4.4"/><circle cx="1733.6" cy="397.6" r="4.4"/><circle cx="1733.6" cy="415.2" r="4.4"/><circle cx="1733.6" cy="450.4" r="4.4"/><circle cx="1733.6" cy="468.0" r="4.4"/><circle cx="1733.6" cy="485.6" r="4.4"/><circle cx="1733.6" cy="503.2" r="4.4"/><circle cx="1733.6" cy="520.8" r="4.4"/><circle cx="1733.6" cy="538.4" r="4.4"/><circle cx="1733.6" cy="556.0" r="4.4"/><circle cx="1733.6" cy="591.2" r="4.4"/><circle cx="1733.6" cy="608.8" r="4.4"/><circle cx="1733.6" cy="626.4" r="4.4"/><circle cx="1733.6" cy="644.0" r="4.4"/><circle cx="1733.6" cy="661.6" r="4.4"/><circle cx="1733.6" cy="679.2" r="4.4"/><circle cx="1733.6" cy="696.8" r="4.4"/><circle cx="1751.2" cy="344.8" r="4.4"/><circle cx="1751.2" cy="362.4" r="4.4"/><circle cx="1751.2" cy="380.0" r="4.4"/></g>
+<circle cx="448.8" cy="556.0" r="7.6" class="f-ink a-pop" style="--d:0.70s"/>
+<circle cx="466.4" cy="397.6" r="7.6" class="f-ink a-pop" style="--d:0.71s"/>
+<circle cx="466.4" cy="432.8" r="7.6" class="f-ink a-pop" style="--d:0.72s"/>
+<circle cx="501.6" cy="520.8" r="7.6" class="f-ink a-pop" style="--d:0.74s"/>
+<circle cx="554.4" cy="397.6" r="7.6" class="f-ink a-pop" style="--d:0.75s"/>
+<circle cx="572.0" cy="626.4" r="7.6" class="f-ink a-pop" style="--d:0.76s"/>
+<circle cx="589.6" cy="520.8" r="7.6" class="f-ink a-pop" style="--d:0.77s"/>
+<circle cx="589.6" cy="661.6" r="7.6" class="f-ink a-pop" style="--d:0.78s"/>
+<circle cx="607.2" cy="397.6" r="7.6" class="f-ink a-pop" style="--d:0.80s"/>
+<circle cx="607.2" cy="432.8" r="7.6" class="f-ink a-pop" style="--d:0.81s"/>
+<circle cx="607.2" cy="538.4" r="7.6" class="f-ink a-pop" style="--d:0.82s"/>
+<circle cx="607.2" cy="556.0" r="7.6" class="f-ink a-pop" style="--d:0.83s"/>
+<circle cx="624.8" cy="661.6" r="7.6" class="f-ink a-pop" style="--d:0.84s"/>
+<circle cx="642.4" cy="714.4" r="7.6" class="f-ink a-pop" style="--d:0.86s"/>
+<circle cx="660.0" cy="397.6" r="7.6" class="f-ink a-pop" style="--d:0.87s"/>
+<circle cx="660.0" cy="608.8" r="7.6" class="f-ink a-pop" style="--d:0.88s"/>
+<circle cx="677.6" cy="468.0" r="7.6" class="f-ink a-pop" style="--d:0.89s"/>
+<circle cx="695.2" cy="591.2" r="7.6" class="f-ink a-pop" style="--d:0.90s"/>
+<circle cx="712.8" cy="344.8" r="7.6" class="f-ink a-pop" style="--d:0.92s"/>
+<circle cx="730.4" cy="573.6" r="7.6" class="f-ink a-pop" style="--d:0.93s"/>
+<circle cx="765.6" cy="485.6" r="7.6" class="f-ink a-pop" style="--d:0.94s"/>
+<circle cx="783.2" cy="556.0" r="7.6" class="f-ink a-pop" style="--d:0.95s"/>
+<circle cx="818.4" cy="556.0" r="7.6" class="f-ink a-pop" style="--d:0.96s"/>
+<circle cx="836.0" cy="432.8" r="7.6" class="f-ink a-pop" style="--d:0.98s"/>
+<circle cx="853.6" cy="397.6" r="7.6" class="f-ink a-pop" style="--d:0.99s"/>
+<circle cx="871.2" cy="415.2" r="7.6" class="f-ink a-pop" style="--d:1.00s"/>
+<circle cx="871.2" cy="432.8" r="7.6" class="f-ink a-pop" style="--d:1.01s"/>
+<circle cx="871.2" cy="661.6" r="7.6" class="f-ink a-pop" style="--d:1.02s"/>
+<circle cx="888.8" cy="344.8" r="7.6" class="f-ink a-pop" style="--d:1.04s"/>
+<circle cx="888.8" cy="397.6" r="7.6" class="f-ink a-pop" style="--d:1.05s"/>
+<circle cx="906.4" cy="520.8" r="7.6" class="f-ink a-pop" style="--d:1.06s"/>
+<circle cx="924.0" cy="503.2" r="7.6" class="f-ink a-pop" style="--d:1.07s"/>
+<circle cx="941.6" cy="450.4" r="7.6" class="f-ink a-pop" style="--d:1.08s"/>
+<circle cx="941.6" cy="696.8" r="7.6" class="f-ink a-pop" style="--d:1.10s"/>
+<circle cx="976.8" cy="696.8" r="7.6" class="f-ink a-pop" style="--d:1.11s"/>
+<circle cx="994.4" cy="696.8" r="7.6" class="f-ink a-pop" style="--d:1.12s"/>
+<circle cx="1012.0" cy="485.6" r="7.6" class="f-ink a-pop" style="--d:1.13s"/>
+<circle cx="1012.0" cy="626.4" r="7.6" class="f-ink a-pop" style="--d:1.14s"/>
+<circle cx="1012.0" cy="644.0" r="7.6" class="f-ink a-pop" style="--d:1.16s"/>
+<circle cx="1047.2" cy="380.0" r="7.6" class="f-ink a-pop" style="--d:1.17s"/>
+<circle cx="1064.8" cy="344.8" r="7.6" class="f-ink a-pop" style="--d:1.18s"/>
+<circle cx="1100.0" cy="556.0" r="7.6" class="f-ink a-pop" style="--d:1.19s"/>
+<circle cx="1100.0" cy="679.2" r="7.6" class="f-ink a-pop" style="--d:1.20s"/>
+<circle cx="1135.2" cy="380.0" r="7.6" class="f-ink a-pop" style="--d:1.22s"/>
+<circle cx="1135.2" cy="503.2" r="7.6" class="f-ink a-pop" style="--d:1.23s"/>
+<circle cx="1152.8" cy="468.0" r="7.6" class="f-ink a-pop" style="--d:1.24s"/>
+<circle cx="1170.4" cy="538.4" r="7.6" class="f-ink a-pop" style="--d:1.25s"/>
+<circle cx="1205.6" cy="415.2" r="7.6" class="f-ink a-pop" style="--d:1.26s"/>
+<circle cx="1240.8" cy="468.0" r="7.6" class="f-ink a-pop" style="--d:1.28s"/>
+<circle cx="1240.8" cy="626.4" r="7.6" class="f-ink a-pop" style="--d:1.29s"/>
+<circle cx="1240.8" cy="661.6" r="7.6" class="f-ink a-pop" style="--d:1.30s"/>
+<circle cx="1276.0" cy="485.6" r="7.6" class="f-ink a-pop" style="--d:1.31s"/>
+<circle cx="1276.0" cy="503.2" r="7.6" class="f-ink a-pop" style="--d:1.32s"/>
+<circle cx="1293.6" cy="556.0" r="7.6" class="f-ink a-pop" style="--d:1.34s"/>
+<circle cx="1311.2" cy="644.0" r="7.6" class="f-ink a-pop" style="--d:1.35s"/>
+<circle cx="1328.8" cy="485.6" r="7.6" class="f-ink a-pop" style="--d:1.36s"/>
+<circle cx="1346.4" cy="380.0" r="7.6" class="f-ink a-pop" style="--d:1.37s"/>
+<circle cx="1364.0" cy="362.4" r="7.6" class="f-ink a-pop" style="--d:1.38s"/>
+<circle cx="1381.6" cy="626.4" r="7.6" class="f-ink a-pop" style="--d:1.40s"/>
+<circle cx="1399.2" cy="450.4" r="7.6" class="f-ink a-pop" style="--d:1.41s"/>
+<circle cx="1399.2" cy="644.0" r="7.6" class="f-ink a-pop" style="--d:1.42s"/>
+<circle cx="1434.4" cy="661.6" r="7.6" class="f-ink a-pop" style="--d:1.43s"/>
+<circle cx="1452.0" cy="503.2" r="7.6" class="f-ink a-pop" style="--d:1.44s"/>
+<circle cx="1452.0" cy="626.4" r="7.6" class="f-ink a-pop" style="--d:1.46s"/>
+<circle cx="1469.6" cy="485.6" r="7.6" class="f-ink a-pop" style="--d:1.47s"/>
+<circle cx="1487.2" cy="503.2" r="7.6" class="f-ink a-pop" style="--d:1.48s"/>
+<circle cx="1504.8" cy="415.2" r="7.6" class="f-ink a-pop" style="--d:1.49s"/>
+<circle cx="1504.8" cy="468.0" r="7.6" class="f-ink a-pop" style="--d:1.50s"/>
+<circle cx="1504.8" cy="644.0" r="7.6" class="f-ink a-pop" style="--d:1.52s"/>
+<circle cx="1504.8" cy="696.8" r="7.6" class="f-ink a-pop" style="--d:1.53s"/>
+<circle cx="1522.4" cy="503.2" r="7.6" class="f-ink a-pop" style="--d:1.54s"/>
+<circle cx="1522.4" cy="520.8" r="7.6" class="f-ink a-pop" style="--d:1.55s"/>
+<circle cx="1522.4" cy="696.8" r="7.6" class="f-ink a-pop" style="--d:1.56s"/>
+<circle cx="1575.2" cy="380.0" r="7.6" class="f-ink a-pop" style="--d:1.58s"/>
+<circle cx="1575.2" cy="714.4" r="7.6" class="f-ink a-pop" style="--d:1.59s"/>
+<circle cx="1592.8" cy="344.8" r="7.6" class="f-ink a-pop" style="--d:1.60s"/>
+<circle cx="1628.0" cy="362.4" r="7.6" class="f-ink a-pop" style="--d:1.61s"/>
+<circle cx="1645.6" cy="608.8" r="7.6" class="f-ink a-pop" style="--d:1.62s"/>
+<circle cx="1645.6" cy="714.4" r="7.6" class="f-ink a-pop" style="--d:1.64s"/>
+<circle cx="1663.2" cy="415.2" r="7.6" class="f-ink a-pop" style="--d:1.65s"/>
+<circle cx="1698.4" cy="468.0" r="7.6" class="f-ink a-pop" style="--d:1.66s"/>
+<circle cx="1698.4" cy="538.4" r="7.6" class="f-ink a-pop" style="--d:1.67s"/>
+<circle cx="1698.4" cy="556.0" r="7.6" class="f-ink a-pop" style="--d:1.68s"/>
+<circle cx="1698.4" cy="591.2" r="7.6" class="f-ink a-pop" style="--d:1.70s"/>
+<circle cx="1716.0" cy="556.0" r="7.6" class="f-ink a-pop" style="--d:1.71s"/>
+<circle cx="1733.6" cy="432.8" r="7.6" class="f-ink a-pop" style="--d:1.72s"/>
+<circle cx="1733.6" cy="573.6" r="7.6" class="f-ink a-pop" style="--d:1.73s"/>
+<circle cx="1733.6" cy="714.4" r="7.6" class="f-ink a-pop" style="--d:1.74s"/>
+</svg></figure>
+        <p class="source">Each dot is one entry-level ad with a usable description, counted by whether the ad text mentions it. Example from a Guidewire internship ad (4386542265).</p>
+      </section>
+
+      <section id="entry-module" class="slide" aria-labelledby="entry-module-title" hidden>
+        <p class="kicker"><b>Insight 3</b><span>Change 2: what the job involves. Real posting: Guidewire technical architect intern</span></p>
+        <h1 id="entry-module-title">Under senior guidance, see a low-risk task through</h1>
+        <figure class="scene-wrap"><svg class="scene" viewBox="0 0 1760 760" role="img" aria-label="A task line from start to finish: make the change, support testing, leave a record, all under guidance from senior engineers. From the ad: taking end-to-end ownership of small, low-risk tasks.">
+<text x="120.0" y="96.0" font-size="30" class="semi">Guidance from senior engineers</text>
+<line x1="120" y1="126" x2="1640" y2="126" class="s-ink" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
+<line x1="470" y1="134" x2="470" y2="224" class="s-ink" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
+<line x1="880" y1="134" x2="880" y2="224" class="s-ink" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
+<line x1="1290" y1="134" x2="1290" y2="224" class="s-ink" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
+<line x1="120" y1="330" x2="1640" y2="330" class="s-ink a-draw" stroke-width="9" style="--len:1520"/>
+<circle cx="120" cy="330" r="20" class="f-ink"/><text x="120.0" y="400.0" font-size="36" class="serif" text-anchor="middle">Start</text>
+<g class="a-pop" style="--d:1.25s"><circle cx="1640" cy="330" r="20" class="f-ink"/></g><text x="1640.0" y="400.0" font-size="36" class="serif" text-anchor="middle">Finish</text>
+<g class="a-pop" style="--d:0.35s"><circle cx="470" cy="330" r="100" class="f-paper" stroke="var(--ink)" stroke-width="7"/><g transform="translate(470,330)"><polyline points="-22,-34 -56,0 -22,34" class="ic" stroke-width="9"/><polyline points="22,-34 56,0 22,34" class="ic" stroke-width="9"/><line x1="10" y1="-42" x2="-10" y2="42" class="ic" stroke-width="9"/></g></g>
+<text x="470.0" y="506.0" font-size="40" class="serif" text-anchor="middle">Make the change</text>
+<text x="470.0" y="556.0" font-size="25" class="muted" text-anchor="middle">Prototype or refactor with AI</text>
+<g class="a-pop" style="--d:0.65s"><circle cx="880" cy="330" r="100" class="f-paper" stroke="var(--ink)" stroke-width="7"/><g transform="translate(880,330)"><polyline points="-46,4 -14,36 48,-34" class="ic" stroke-width="11"/></g></g>
+<text x="880.0" y="506.0" font-size="40" class="serif" text-anchor="middle">Support testing</text>
+<text x="880.0" y="556.0" font-size="25" class="muted" text-anchor="middle">Generate tests with AI tools</text>
+<g class="a-pop" style="--d:0.95s"><circle cx="1290" cy="330" r="100" class="f-paper" stroke="var(--ink)" stroke-width="7"/><g transform="translate(1290,330)"><path d="M-36,-50 H14 L40,-24 V50 H-36 Z" class="ic" stroke-width="8"/><line x1="-18" y1="-8" x2="22" y2="-8" class="ic" stroke-width="7"/><line x1="-18" y1="14" x2="22" y2="14" class="ic" stroke-width="7"/><line x1="-18" y1="34" x2="6" y2="34" class="ic" stroke-width="7"/></g></g>
+<text x="1290.0" y="506.0" font-size="40" class="serif" text-anchor="middle">Leave a record</text>
+<text x="1290.0" y="556.0" font-size="25" class="muted" text-anchor="middle">Document processes and findings</text>
+<rect x="120" y="624" width="1520" height="112" class="f-ink"/>
+<text x="160.0" y="692.0" font-size="26" class="onink">From the ad</text>
+<text x="344.0" y="696.0" font-size="44" class="onink semi">“taking end-to-end ownership of small, low‑risk tasks”</text>
+</svg></figure>
+        <p class="source">Excerpt from a 2026 Guidewire internship ad, posting 4386542265.</p>
+      </section>
+
+      <section id="entry-skills" class="slide" aria-labelledby="entry-skills-title" hidden>
+        <p class="kicker"><b>Insight 3</b><span>Change 2: daily work, then the skills it asks for</span></p>
+        <h1 id="entry-skills-title">More ads pair verification with documentation</h1>
+        <figure class="scene-wrap"><svg class="scene" viewBox="0 0 1760 760" role="img" aria-label="Two circles for each year, areas proportional to mention rates. 2024: verification and QA 57.1%, documentation and context 33.7%, both 23.2%. 2026: verification and QA 67.4%, documentation and context 39.3%, both 32.9%.">
+<text x="370.5" y="84.0" font-size="84" class="num muted" text-anchor="middle">2024</text>
+<clipPath id="lens2024"><circle cx="327.9" cy="392" r="197.9"/></clipPath>
+<circle cx="327.9" cy="392" r="197.9" class="f-mid a-pop" style="--d:0.20s"/>
+<circle cx="459.1" cy="392" r="150.5" class="f-tint a-pop" stroke="var(--spirit)" stroke-width="3" style="--d:0.35s"/>
+<g class="a-fade" style="--d:0.80s"><circle cx="459.1" cy="392" r="152.0" class="f-ink" clip-path="url(#lens2024)"/><text x="416.4" y="424.0" font-size="80" class="num onink" text-anchor="middle">23.2%</text></g>
+<text x="218.5" y="356.0" font-size="25" text-anchor="middle">Verification</text><text x="218.5" y="386.0" font-size="25" text-anchor="middle">&amp; QA</text><text x="218.5" y="436.0" font-size="48" class="num" text-anchor="middle">57.1%</text>
+<text x="635.1" y="356.0" font-size="25" class="muted">Documentation</text><text x="635.1" y="386.0" font-size="25" class="muted">&amp; context</text><text x="635.1" y="436.0" font-size="48" class="num">33.7%</text>
+<text x="370.5" y="690.0" font-size="26" class="muted" text-anchor="middle">Neither mentioned: 32.4%</text>
+<text x="1231.8" y="84.0" font-size="84" class="num" text-anchor="middle">2026</text>
+<clipPath id="lens2026"><circle cx="1205.0" cy="392" r="215.0"/></clipPath>
+<circle cx="1205.0" cy="392" r="215.0" class="f-mid a-pop" style="--d:1.10s"/>
+<circle cx="1309.5" cy="392" r="162.7" class="f-tint a-pop" stroke="var(--spirit)" stroke-width="3" style="--d:1.25s"/>
+<g class="a-fade" style="--d:1.70s"><circle cx="1309.5" cy="392" r="164.2" class="f-ink" clip-path="url(#lens2026)"/><text x="1282.6" y="424.0" font-size="96" class="num onink" text-anchor="middle">32.9%</text></g>
+<text x="1067.6" y="356.0" font-size="25" text-anchor="middle">Verification</text><text x="1067.6" y="386.0" font-size="25" text-anchor="middle">&amp; QA</text><text x="1067.6" y="436.0" font-size="48" class="num" text-anchor="middle">67.4%</text>
+<text x="1497.6" y="356.0" font-size="25" class="muted">Documentation</text><text x="1497.6" y="386.0" font-size="25" class="muted">&amp; context</text><text x="1497.6" y="436.0" font-size="48" class="num">39.3%</text>
+<text x="1231.8" y="690.0" font-size="26" class="muted" text-anchor="middle">Neither mentioned: 26.2%</text>
+<text x="880.0" y="416.0" font-size="72" class="muted" text-anchor="middle">→</text>
+<rect x="700" y="712" width="26" height="26" class="f-ink"/><text x="738.0" y="734.0" font-size="28" class="semi">Overlap: both mentioned</text>
+</svg></figure>
+        <p class="source">Distinct entry-level ads with valid skill labels: 448 in 2024 and 1,628 in 2026. Circle and overlap areas are proportional to mention rates.</p>
+      </section>
+
+      <section id="action-verify" class="slide" aria-labelledby="verify-title" hidden>
+        <p class="kicker"><b>Action</b><span>General advice</span></p>
+        <h1 id="verify-title">Working with AI: focus on understanding and verifying</h1>
+        <figure class="scene-wrap"><svg class="scene" viewBox="0 0 1760 760" role="img" aria-label="Three steps: one, understand the project; two, set acceptance criteria first; three, debug, fix, retest. After step three, add the case you missed to the next round of checks and return to step two, forming a loop.">
+<line x1="232" y1="370" x2="670" y2="370" class="s-ink a-draw" stroke-width="8" style="--len:440"/>
+<polygon points="696,370 664,353 664,387" class="f-ink"/>
+<circle cx="1050" cy="370" r="270" class="s-ink a-flow" stroke-width="8" transform="rotate(-90 1050 370)"/>
+<polygon points="1072,100 1038,81 1038,119" class="f-ink"/>
+<polygon points="1028,640 1062,621 1062,659" class="f-ink"/>
+<circle cx="150" cy="370" r="74" class="f-ink"/><text x="150.0" y="404.0" font-size="104" class="num onink" text-anchor="middle">1</text>
+<circle cx="780" cy="370" r="74" class="f-ink"/><text x="780.0" y="404.0" font-size="104" class="num onink" text-anchor="middle">2</text>
+<circle cx="1320" cy="370" r="74" class="f-ink"/><text x="1320.0" y="404.0" font-size="104" class="num onink" text-anchor="middle">3</text>
+<text x="150.0" y="512.0" font-size="42" class="serif" text-anchor="middle">Understand</text><text x="150.0" y="560.0" font-size="42" class="serif" text-anchor="middle">the project</text><text x="150.0" y="606.0" font-size="26" class="muted" text-anchor="middle">Its purpose and its</text><text x="150.0" y="640.0" font-size="26" class="muted" text-anchor="middle">technical crux</text>
+<text x="884.0" y="344.0" font-size="42" class="serif">Set acceptance</text><text x="884.0" y="392.0" font-size="42" class="serif">criteria first</text><text x="886.0" y="438.0" font-size="26" class="muted">What counts as correct,</text><text x="886.0" y="472.0" font-size="26" class="muted">and how to check it</text>
+<text x="1424.0" y="344.0" font-size="42" class="serif">Debug, fix,</text><text x="1424.0" y="392.0" font-size="42" class="serif">retest</text><text x="1426.0" y="438.0" font-size="26" class="muted">Find the cause, rerun</text><text x="1426.0" y="472.0" font-size="26" class="muted">under the same conditions</text>
+<text x="1050.0" y="716.0" font-size="36" class="semi" text-anchor="middle">Add the case you missed to the next round of checks</text>
+</svg></figure>
+        <p class="source"></p>
+      </section>
+
+      <section id="action-industry" class="slide" aria-labelledby="industry-title" hidden>
+        <p class="kicker"><b>Action</b><span>Advice by industry</span></p>
+        <h1 id="industry-title">Tailor what you learn to the industry you want</h1>
+        <div class="scene-wrap split">
+          <article class="panel">
+            <h2>Banking and financial services</h2>
+            <svg class="pic" viewBox="0 0 800 370" role="img" aria-label="Data stays consistent between two systems; service is restored after a failure.">
+<path d="M60,70 V190 A80,26 0 0 0 220,190 V70" class="ic"/><ellipse cx="140" cy="70" rx="80" ry="26" class="ic"/><text x="140.0" y="150.0" font-size="26" class="semi" text-anchor="middle">System A</text>
+<path d="M580,70 V190 A80,26 0 0 0 740,190 V70" class="ic"/><ellipse cx="660" cy="70" rx="80" ry="26" class="ic"/><text x="660.0" y="150.0" font-size="26" class="semi" text-anchor="middle">System B</text>
+<line x1="250" y1="118" x2="550" y2="118" class="ic"/><line x1="250" y1="150" x2="550" y2="150" class="ic"/>
+<text x="400.0" y="96.0" font-size="28" class="semi" text-anchor="middle">Consistent data</text>
+<polyline points="60,292 220,292 244,256 268,318 292,292 360,292" class="ic" stroke-width="5"/>
+<line x1="392" y1="276" x2="424" y2="308" class="ic" stroke-width="5"/><line x1="424" y1="276" x2="392" y2="308" class="ic" stroke-width="5"/>
+<polyline points="456,292 520,292 544,256 568,318 592,292 740,292" class="ic" stroke-width="5"/>
+<text x="408.0" y="348.0" font-size="24" class="muted" text-anchor="middle">Failure</text><text x="640.0" y="348.0" font-size="24" class="muted" text-anchor="middle">Service restored</text>
+</svg>
+            <dl><dt>Learn first</dt><dd class="key">Databases and system reliability</dd><dt>Be able to</dt><dd>Keep data consistent across systems; after a failure, establish the state and restore service</dd></dl>
+          </article>
+          <article class="panel dark">
+            <h2>Information services</h2>
+            <svg class="pic" viewBox="0 0 800 370" role="img" aria-label="Retrieve and check across many sources; in the answer, mark what is supported and what still needs verifying.">
+<rect x="40" y="96" width="120" height="156" rx="6" class="ic" style="fill:var(--paper)"/>
+<rect x="58" y="78" width="120" height="156" rx="6" class="ic" style="fill:var(--paper)"/>
+<rect x="76" y="60" width="120" height="156" rx="6" class="ic" style="fill:var(--paper)"/>
+<line x1="98" y1="100" x2="174" y2="100" class="ic" stroke-width="4"/>
+<line x1="98" y1="130" x2="174" y2="130" class="ic" stroke-width="4"/>
+<line x1="98" y1="160" x2="174" y2="160" class="ic" stroke-width="4"/>
+<line x1="98" y1="190" x2="146" y2="190" class="ic" stroke-width="4"/>
+<text x="118.0" y="300.0" font-size="24" class="muted" text-anchor="middle">Many sources</text>
+<line x1="232" y1="150" x2="286" y2="150" class="ic"/><polyline points="270,134 288,150 270,166" class="ic"/>
+<circle cx="380" cy="138" r="56" class="ic" stroke-width="8"/><line x1="421" y1="180" x2="462" y2="222" class="ic" stroke-width="12"/>
+<text x="390.0" y="300.0" font-size="24" class="muted" text-anchor="middle">Retrieve and check</text>
+<line x1="486" y1="150" x2="540" y2="150" class="ic"/><polyline points="524,134 542,150 524,166" class="ic"/>
+<rect x="566" y="42" width="204" height="210" rx="6" class="ic"/>
+<line x1="592" y1="92" x2="690" y2="92" class="ic" stroke-width="5"/>
+<polyline points="712,92 724,104 746,78" class="ic" stroke-width="6"/>
+<line x1="592" y1="148" x2="690" y2="148" class="ic" stroke-width="5"/>
+<polyline points="712,148 724,160 746,134" class="ic" stroke-width="6"/>
+<line x1="592" y1="204" x2="690" y2="204" class="ic" stroke-width="5"/>
+<text x="730.0" y="218.0" font-size="40" class="semi" text-anchor="middle">?</text>
+<text x="668.0" y="300.0" font-size="22" class="muted" text-anchor="middle">Supported ✓   To verify ?</text>
+</svg>
+            <dl><dt>Learn first</dt><dd class="key">Information retrieval, source checking, AI output evaluation</dd><dt>Be able to</dt><dd>Find the useful sources; judge what an answer rests on and what still needs checking</dd></dl>
+          </article>
+        </div>
+        <p class="source"></p>
+      </section>
+
+      <section id="script" class="notes" aria-labelledby="script-title" hidden>
+        <p class="kicker"><b>Final Project</b><span>Liao</span></p>
+        <h1 id="script-title">Speaker notes</h1>
+        <h2>Insight 2 · Engineers who build features are also asked to find the cause and verify the result</h2>
+        <p><span class="page-mark">Slide 1</span> Hello everyone, I'm [your name], and I'll be presenting our second insight. Based on the data analysis you just saw, our second insight is this: over these two years, as AI spread quickly, what companies ask of engineers has changed. The main change is that more and more job ads ask for two abilities. One is verification, and the other is a deep understanding of the technology.</p>
+        <p><span class="page-mark">Slide 2</span> The main evidence for this is this chart. We put the 2024 and 2026 job ads for all roles side by side and looked at how often each of eight skill themes is mentioned, and by how many percentage points that changed between the two years. A bar going up means the skill is mentioned more in 2026. A bar going down means it is mentioned less. You can see that the two on the far left rose the most: technical depth is up 15.8 percentage points, and verification is up 10.1. The biggest drop is on the far right, development process management, down 14.8 points.</p>
+        <p><span class="page-mark">Slide 3</span> But there is a question here: is verification mostly something test roles ask for? So we made a second chart. We removed the test roles from both years and looked only at the rest. From the ranking on the right, you can see that verification is the most mentioned skill in both years. By 2026, 75.6% of these ads mention it, which is about three in every four. Now look at the bottom left: with test roles removed, verification goes from 64.3% to 75.6%. It is still rising. So this requirement is not just for testers. It applies to the engineers who build features as well.</p>
+        <p><span class="page-mark">Slide 4</span> So why did this change? Our hypothesis is that one reason is AI. AI can help an engineer write a first version of the code very quickly. But once that code goes back into the existing system, someone still has to judge whether it affects what already works. DORA ran a study that analyzed feedback from Google engineers. One developer said that with AI, they spend less time writing code, but more time "babysitting the AI and reviewing what it is trying to do." It's like the seesaw on the right: the writing side gets lighter, and the reviewing side gets heavier.</p>
+        <p><span class="page-mark">Slide 5</span> Besides AI, business systems themselves need these two abilities. Here is a real example from Netflix. The top row is before the migration: a very simple query first goes to a coordinator node and is then forwarded to another availability zone. The bottom row is after the migration: the data can be read locally, with no cross-zone hop. What was the result? For the same query, average latency went from 26.72 milliseconds down to 6.51. The two dots on the chart move at speeds drawn in proportion to those two numbers. In this example, working out why the query was slow takes an understanding of the technology. Using before-and-after data to prove the change worked is verification.</p>
+        <p>So if you are planning to look for a developer job, verification and technical understanding are things companies will ask of you too. Now let's look at the third insight.</p>
+        <h2>Insight 3 · AI is changing entry-level jobs: who gets hired, and what the work looks like</h2>
+        <p><span class="page-mark">Slide 6</span> Our third insight is that AI is changing entry-level jobs. There are two main changes. The first is hiring demand: companies are hiring more newcomers into AI-related roles. The second is the daily work: AI is showing up in what newcomers do, and the skills asked of them are changing with it. Let's look at each one.</p>
+        <p><span class="page-mark">Slide 7</span> First, hiring demand. This chart splits entry-level jobs into 17 role families and shows how each one's share of entry-level ads changed between the two years. You can see that the biggest gain is on the far left: AI engineering, meaning roles that build LLM applications. Its share went from 3.1% to 13.2%. After that come machine learning and DevOps. For comparison, backend stays at around 38%, basically unchanged. We also ran a check: looking only at April in both years and removing internships, AI engineering still rises, and machine learning falls slightly.</p>
+        <p><span class="page-mark">Slide 8</span> Now the second change, the daily work. Start with what the job involves. In this chart, one dot is one entry-level job ad. The dark blue dots are ads that explicitly mention an AI coding assistant or AI-assisted development. In 2024, it was 1 out of 452. In 2026, it is 88 out of 1,631, which is roughly 1 in 20.</p>
+        <p><span class="page-mark">Slide 9</span> How do the ads actually put it? Let's look at an internship posting from Guidewire. It asks the intern, under guidance from senior engineers, to use AI tools to prototype, refactor code and generate tests, and then to document the process. At the bottom of the screen is the ad's own wording: the intern takes end-to-end ownership of small, low-risk tasks. In other words, AI can get you started, but whether the result is right, and whether other people can follow it, is your responsibility. Our hypothesis is that AI makes a first version easier to produce, so teams are more willing to hand a well-scoped small task to a newcomer in full. A field experiment at three companies also found that less experienced developers gained more in completed tasks when they used AI. But how many teams really divide work this way is something the current data cannot tell us.</p>
+        <p><span class="page-mark">Slide 10</span> The work is changing, and so are the skills. This chart looks at two requirements: verification and documentation. Each circle is the ads that mention one of them, and the dark blue overlap in the middle is the ads that mention both. That share went from 23.2% to 32.9%, roughly from a quarter to a third. This is consistent with the example we just saw: AI gets you started, and you need to be able to explain how the result was verified and make sure someone else can take over. But how much of this rise comes from AI is something the current data cannot separate.</p>
+        <p>So for entry-level jobs, AI changes more than who gets hired. It also changes what you do once you are in, and what you need to know.</p>
+        <h2>Action · Advice for software engineering and data students</h2>
+        <p>Based on these two insights, we have two pieces of advice.</p>
+        <p><span class="page-mark">Slide 11</span> The first is general: when you use AI in a project or an internship, put more of your effort into understanding and verifying. There are three steps. Step one, understand the project: what problem it solves, and where the technical crux is. Step two, before you start, set your acceptance criteria: what result counts as correct, and how you will check it. Step three, when you find a problem, find the cause, fix it, and test again under the same conditions. Finally, add the case you missed to the next round of checks.</p>
+        <p><span class="page-mark">Slide 12</span> The second is by industry. If you want to go into banking and financial services, prioritize databases and system reliability: how data stays consistent across systems, and how to establish the state and restore service after a failure. If you want to go into information services, practice information retrieval, source checking, and evaluating AI output: being able to find the useful information in a large set of sources, and to judge which parts of an AI answer are supported and which still need checking.</p>
+        <p>That's all from us. Thank you.</p>
+      </section>
+    </main>
+
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <p class="page-count" id="count" aria-live="polite"></p>
+
+    <nav class="controls" aria-label="Slide controls">
+      <span class="hint">Arrow keys or click to advance. F for full screen.</span>
+      <a href="#script" id="script-toggle">Notes</a>
+      <div class="page-buttons" id="page-buttons">
+        <button type="button" id="previous">Previous</button>
+        <button type="button" id="next">Next</button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const deck = document.querySelector('.presentation');
+    const stage = document.querySelector('.stage');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const notes = document.getElementById('script');
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const count = document.getElementById('count');
+    const progress = document.getElementById('progress');
+    const pageButtons = document.getElementById('page-buttons');
+    const scriptToggle = document.getElementById('script-toggle');
+    let current = 0;
+
+    let group = null, groupName = null;
+    const ticks = slides.map(slide => {
+      const name = slide.querySelector('.kicker b').textContent;
+      if (name !== groupName) { group = progress.appendChild(document.createElement('span')); groupName = name; }
+      return group.appendChild(document.createElement('i'));
+    });
+
+    function render() {
+      const requested = location.hash.slice(1);
+      const priorPages = { 'same-employers': 'entry-skills', 'paypal-role': 'entry-module', 'internship-entry': 'action-verify', 'action-search': 'action-verify', 'action-handoff': 'action-verify' };
+      const hash = priorPages[requested] || requested;
+      const reading = hash === notes.id;
+      if (!reading) current = Math.max(0, slides.findIndex(slide => slide.id === hash));
+
+      slides.forEach((slide, index) => { slide.hidden = reading || index !== current; });
+      ticks.forEach((tick, index) => { tick.className = index === current ? 'now' : index < current ? 'done' : ''; });
+      notes.hidden = !reading;
+      document.body.classList.toggle('reading', reading);
+      deck.classList.toggle('on-dark', !reading && slides[current].classList.contains('opening'));
+      stage.scrollTop = 0;
+      pageButtons.hidden = reading;
+      previous.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+      count.textContent = (current + 1) + ' / ' + slides.length;
+      scriptToggle.href = reading ? '#' + slides[current].id : '#script';
+      scriptToggle.textContent = reading ? 'Back to slides' : 'Notes';
+      window.scrollTo(0, 0);
+    }
+
+    function go(index) {
+      if (index < 0 || index >= slides.length) return;
+      current = index;
+      location.hash = slides[index].id;
+      render();
+    }
+
+    previous.addEventListener('click', () => go(current - 1));
+    next.addEventListener('click', () => go(current + 1));
+    stage.addEventListener('click', event => {
+      if (!notes.hidden || event.target.closest('a, button') || String(getSelection())) return;
+      go(current + 1);
+    });
+    window.addEventListener('hashchange', render);
+    window.addEventListener('keydown', event => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'f' || event.key === 'F') {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+        return;
+      }
+      if (!notes.hidden) {
+        if (event.key === 'Escape') go(current);
+        return;
+      }
+
+      const onControl = event.target instanceof Element && event.target.closest('button, a');
+      const step = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[event.key];
+      if (step) {
+        event.preventDefault();
+        go(current + step);
+      } else if (event.key === ' ' && !onControl) {
+        event.preventDefault();
+        go(current + (event.shiftKey ? -1 : 1));
+      }
+    });
+
+    render();
+  
+
+    let touchX = null, touchY = 0, swipedAt = 0;
+    stage.addEventListener('touchstart', event => {
+      if (event.touches.length === 1) { touchX = event.touches[0].clientX; touchY = event.touches[0].clientY; }
+    }, { passive: true });
+    stage.addEventListener('touchend', event => {
+      if (touchX === null || !notes.hidden) { touchX = null; return; }
+      const dx = event.changedTouches[0].clientX - touchX, dy = event.changedTouches[0].clientY - touchY;
+      touchX = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { swipedAt = Date.now(); go(current + (dx < 0 ? 1 : -1)); }
+    }, { passive: true });
+    deck.addEventListener('click', event => { if (Date.now() - swipedAt < 400) event.stopPropagation(); }, true);
+
+  </script>
+</body>
+</html>

@@ -25,6 +25,7 @@ header { position:sticky; top:0; z-index:5; background:var(--navy); color:#fff; 
 button { font:inherit; color:inherit; background:none; border:0; padding:.42rem .8rem; min-height:2.5rem; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .seg button[aria-pressed="true"] { background:#fff; color:var(--navy); font-weight:600; }
 .size { border:1px solid rgba(255,255,255,.55); border-radius:999px; min-width:2.7rem; }
+.deck { display:inline-flex; align-items:center; min-height:2.5rem; padding:0 .9rem; border-radius:999px; background:var(--spirit); color:#071630; font-weight:600; text-decoration:none; }
 button:focus-visible, summary:focus-visible, a:focus-visible { outline:2px solid var(--spirit); outline-offset:2px; }
 .jump { display:flex; gap:.35rem; margin-top:.5rem; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
 .jump::-webkit-scrollbar { display:none; }
@@ -50,6 +51,7 @@ li { margin:.4em 0; }
       <button type="button" data-lang="zh" aria-pressed="true">中文</button>
       <button type="button" data-lang="en" aria-pressed="false">English</button>
     </div>
+    <a class="deck" id="deck" href="slides-zh.html">PPT</a>
     <span class="grow"></span>
     <button type="button" class="size" id="smaller" aria-label="字号减小 Smaller text">A−</button>
     <button type="button" class="size" id="larger" aria-label="字号加大 Larger text">A+</button>
@@ -131,8 +133,9 @@ li { margin:.4em 0; }
     document.getElementById('en').hidden = lang !== 'en';
     root.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    document.getElementById('deck').setAttribute('href', 'slides-' + lang + '.html');
     document.querySelectorAll('#jump a').forEach(function (a) { a.setAttribute('href', '#' + lang + '-p' + a.dataset.n); });
-    document.getElementById('status').textContent = msg[lang][state] + ' ' + msg[lang].version + 'e3954fcb';
+    document.getElementById('status').textContent = msg[lang][state] + ' ' + msg[lang].version + '7726b448';
   }
   function setSize(n) { size = Math.max(15, Math.min(32, n)); root.style.setProperty('--size', size + 'px'); store.set('size', size); }
   document.querySelectorAll('[data-lang]').forEach(function (b) {
