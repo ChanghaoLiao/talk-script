@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#002D72">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="讲稿">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>讲稿 · Script</title>
+<style>
+:root { --navy:#002D72; --spirit:#68ACE5; --bg:#fff; --ink:#0b1b3a; --muted:#54627B; --rule:#D8DEE8; --chip-bg:#002D72; --chip-ink:#fff; --size:19px; }
+@media (prefers-color-scheme: dark) { :root { --bg:#071630; --ink:#EEF3FA; --muted:#A9BAD6; --rule:#24406F; --chip-bg:#68ACE5; --chip-ink:#071630; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 7.4rem; }
+body { margin:0; background:var(--bg); color:var(--ink); font: var(--size)/1.75 -apple-system, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; }
+header { position:sticky; top:0; z-index:5; background:var(--navy); color:#fff; padding: calc(env(safe-area-inset-top) + .55rem) max(1rem, env(safe-area-inset-right)) .5rem max(1rem, env(safe-area-inset-left)); font-size:16px; line-height:1.3; }
+.bar { display:flex; align-items:center; gap:.5rem; }
+.bar .grow { flex:1; min-width:0; }
+.seg { display:inline-flex; border:1px solid rgba(255,255,255,.55); border-radius:999px; overflow:hidden; }
+button { font:inherit; color:inherit; background:none; border:0; padding:.42rem .8rem; min-height:2.5rem; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.seg button[aria-pressed="true"] { background:#fff; color:var(--navy); font-weight:600; }
+.size { border:1px solid rgba(255,255,255,.55); border-radius:999px; min-width:2.7rem; }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline:2px solid var(--spirit); outline-offset:2px; }
+.jump { display:flex; gap:.35rem; margin-top:.5rem; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.jump::-webkit-scrollbar { display:none; }
+.jump a { flex:none; min-width:2.5rem; padding:.3rem 0; text-align:center; color:#fff; text-decoration:none; border-radius:.5rem; background:rgba(255,255,255,.14); font-variant-numeric:tabular-nums; }
+main { max-width:42rem; margin:0 auto; padding: 1rem max(1.1rem, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 4rem) max(1.1rem, env(safe-area-inset-left)); }
+h2 { margin:1.6em 0 .6em; padding-top:.7em; border-top:2px solid var(--navy); font-size:1.08em; line-height:1.4; }
+@media (prefers-color-scheme: dark) { h2 { border-top-color: var(--spirit); } }
+section:first-child h2 { margin-top:.4em; }
+p { margin:0 0 1.05em; }
+.chip { display:inline-block; margin-right:.5em; padding:0 .55em; border-radius:.4em; background:var(--chip-bg); color:var(--chip-ink); font-size:.78em; font-weight:600; line-height:1.7; white-space:nowrap; vertical-align:.08em; font-variant-numeric:tabular-nums; }
+details { margin:.4em 0 1.2em; border:1px solid var(--rule); border-radius:.6rem; padding:.2em .9em; color:var(--muted); font-size:.86em; }
+summary { padding:.5em 0; cursor:pointer; font-weight:600; }
+ol { margin:.2em 0 .8em; padding-left:1.6em; }
+li { margin:.4em 0; }
+#status { margin:2rem 0 0; color:var(--muted); font-size:14px; line-height:1.5; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="语言 Language">
+      <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+    <span class="grow"></span>
+    <button type="button" class="size" id="smaller" aria-label="字号减小 Smaller text">A−</button>
+    <button type="button" class="size" id="larger" aria-label="字号加大 Larger text">A+</button>
+  </div>
+  <nav class="jump" id="jump" aria-label="跳到某一页 Jump to slide"><a data-n="1" href="#zh-p1">1</a><a data-n="2" href="#zh-p2">2</a><a data-n="3" href="#zh-p3">3</a><a data-n="4" href="#zh-p4">4</a><a data-n="5" href="#zh-p5">5</a><a data-n="6" href="#zh-p6">6</a><a data-n="7" href="#zh-p7">7</a><a data-n="8" href="#zh-p8">8</a><a data-n="9" href="#zh-p9">9</a><a data-n="10" href="#zh-p10">10</a><a data-n="11" href="#zh-p11">11</a><a data-n="12" href="#zh-p12">12</a></nav>
+</header>
+<main>
+  <article id="zh" lang="zh-CN">
+<section><h2>洞察二 · 写功能的人也更常被要求查清问题、验证结果</h2>
+<p id="zh-p1"><span class="chip">第 1 页</span>大家好，我是廖××，接下来由我来讲第二个洞察。基于前面的数据分析，我们发现的第二个洞察是：在 AI 快速普及的这两年，企业对工程师的技能要求变了。最主要的变化是，越来越多的招聘广告在要求两种能力，一个是验证，一个是对技术的深入理解。</p>
+<p id="zh-p2"><span class="chip">第 2 页</span>支撑这个结论的，主要是这张图。我们把 2024 年和 2026 年所有岗位的招聘广告放在一起，看八类技能被提到的比例，两年之间变了多少个百分点。柱子往上，说明 2026 年提得更多了；往下，说明提得更少了。从图上可以看到，涨得最多的是最左边这两项：技术深度涨了 15.8 个百分点，验证涨了 10.1 个百分点。降得最多的是最右边的开发流程管理，降了 14.8 个百分点。</p>
+<p id="zh-p3"><span class="chip">第 3 页</span>不过这里有一个问题：验证会不会主要是测试岗在要求？所以我们又做了一张图，把两年的测试岗都去掉，只看剩下的岗位。从右边的排名可以看到，验证在两年里都是被提到最多的技能。到 2026 年，有 75.6% 的广告提到它，差不多每四条里就有三条。再看左下角：去掉测试岗以后，验证的提及率从 64.3% 涨到 75.6%，还是在涨。所以这个要求不只是给测试岗的，写功能的工程师也一样。</p>
+<p id="zh-p4"><span class="chip">第 4 页</span>那为什么会有这个变化？我们推测，一个原因是 AI。AI 能帮工程师很快写出第一版代码，但这段代码放回原来的系统，会不会影响已有的功能，还是要人来判断。DORA 做过一项调研，分析了一批 Google 工程师的反馈。其中一位工程师说，用了 AI 以后，他写代码的时间少了，但花在盯着 AI、检查它在做什么上的时间多了。就像右边这个跷跷板，写代码这头轻了，检查这头重了。</p>
+<p id="zh-p5"><span class="chip">第 5 页</span>除了 AI，业务系统本身也需要这两种能力。这是 Netflix 的一个真实例子。上面这一行是迁移之前：一个很简单的查询，要先到协调节点，再转发到另一个可用区。下面这一行是迁移之后：数据在本地就能读到，不用再跨区转发。效果怎么样？同一个查询，平均耗时从 26.72 毫秒降到了 6.51 毫秒。图上两个圆点跑的快慢，就是按这两个数字的比例画的。在这个例子里，弄清楚查询为什么慢，靠的是对技术的理解；用前后的数据证明改动有效，就是验证。</p>
+<p>所以，如果你准备找开发类的工作，验证和技术理解也是企业对你的要求。接下来看第三个洞察。</p>
+<details><summary>翻页提示</summary><ol><li value="1">开场说「大家好……」时，显示洞察二的标题页。</li><li value="2">说「支撑这个结论的，主要是这张图」时，翻到八类技能的涨跌柱，点出最左边涨幅最大的两根深蓝色柱子，再指最右边降得最多的那根。</li><li value="3">说「不过这里有一个问题」时，翻到 75.6% 这一页。先指右边的排名说验证排第一，再讲左边「每 4 条约有 3 条」，最后指左下角，说明去掉测试岗后仍在上涨。</li><li value="4">说「那为什么会有这个变化」时，翻到 DORA 的受访者反馈和跷跷板，交代这是其中一位工程师的经历。</li><li value="5">说「除了 AI，业务系统本身也需要这两种能力」时，翻到 Netflix 迁移前后的查询路径。顺着箭头讲上下两行，再看右侧的耗时。圆点会一直循环跑，不用等它。</li></ol></details>
+</section>
+<section><h2>洞察三 · AI 正在改变初级岗位：招聘需求在变，日常工作也在变</h2>
+<p id="zh-p6"><span class="chip">第 6 页</span>我们发现的第三个洞察是：AI 正在改变初级岗位。主要有两个改变。第一个是招聘需求：企业招新人，更多是招去做 AI 相关的方向。第二个是日常工作：新人的工作内容里开始出现 AI，对新人的技能要求也跟着变了。下面分别来看。</p>
+<p id="zh-p7"><span class="chip">第 7 页</span>先看第一个改变，招聘需求。这张图把初级岗位分成 17 个方向，看每个方向在初级广告里的占比，两年之间变了多少。从图上可以看到，涨得最多的是最左边的 AI 工程，也就是专门做大模型应用的岗位，占比从 3.1% 涨到了 13.2%。后面是机器学习和平台运维。作为对比，后端岗位一直在 38% 左右，基本没变。我们还做了一个检查：两年都只看四月，再去掉实习岗，AI 工程还是在涨，机器学习略有下降。</p>
+<p id="zh-p8"><span class="chip">第 8 页</span>再看第二个改变，日常工作。先看工作内容。这张图里，一个点代表一条初级岗位的广告，深蓝色的点是明确提到 AI 编程助手或者 AI 辅助开发的广告。2024 年，452 条里只有 1 条。到 2026 年，1,631 条里有 88 条，差不多每 20 条就有 1 条。</p>
+<p id="zh-p9"><span class="chip">第 9 页</span>广告里具体是怎么写的？我们看 Guidewire 的一份实习招聘。它要求实习生在资深工程师的指导下，用 AI 工具做原型、重构代码、生成测试，再把流程写成文档。屏幕下方是广告里的原话，意思是让实习生从头到尾负责一个小的、低风险的任务。也就是说，AI 可以帮你开个头，但结果对不对、别人能不能看懂，要你自己负责。我们的推测是，AI 让做出第一版变容易了，所以团队更愿意把一个边界清楚的小任务完整地交给新人。有一项在三家企业做的实验也发现，经验少的开发者用了 AI 以后，完成的任务数提升得更多。不过有多少团队真的在这样分工，现在的数据还说明不了。</p>
+<p id="zh-p10"><span class="chip">第 10 页</span>工作内容变了，技能要求也在变。这张图看的是两项要求：验证和文档。每个圆代表提到其中一项的广告，中间深蓝色的重叠部分，是两项都提到的广告。这一部分的占比从 23.2% 涨到了 32.9%，差不多从四分之一涨到了三分之一。这和刚才的例子是一致的：AI 帮你开了头，你要能说清楚结果是怎么验证的，也要让别人能接手。不过这个上涨有多少是 AI 带来的，现在的数据还分不出来。</p>
+<p>所以对初级岗位来说，AI 改变的不只是招什么人，还有进来以后做什么、需要会什么。</p>
+<details><summary>翻页提示</summary><ol><li value="6">说完「接下来看第三个洞察」，翻到洞察三的标题页，再说「我们发现的第三个洞察是……」。讲两个改变时，对着页面下方的 1 和 2。</li><li value="7">说「先看第一个改变，招聘需求」时，翻到全部 17 个岗位方向。先讲 AI 工程的涨幅，再用平台运维和后端作对比。</li><li value="8">说「再看第二个改变，日常工作」时，翻到两片圆点，先说一个点是一条广告，再对比左右两边深蓝色点的多少。</li><li value="9">说「广告里具体是怎么写的」时，翻到从头到尾的任务线。先点出上方资深工程师的指导，顺着线讲三个环节，再指屏幕下方的广告原话，最后讲我们的推测。</li><li value="10">说「工作内容变了，技能要求也在变」时，翻到两年的两组圆，指出中间深蓝色重叠部分变大了。</li></ol></details>
+</section>
+<section><h2>Action · 给软件工程和数据技术学生的建议</h2>
+<p>基于这两个洞察，我们给大家两点建议。</p>
+<p id="zh-p11"><span class="chip">第 11 页</span>第一点是通用的：平时用 AI 做项目或者实习的时候，把更多精力放在理解和验证上。具体有三步。第一步，弄懂项目：它要解决什么问题，技术上的关键在哪里。第二步，动手之前先定好验收标准：什么样的结果算对，准备怎么验。第三步，发现问题以后，查清原因，改好，再用同样的条件测一遍。最后，把这次漏掉的情况加到下一轮验证里。</p>
+<p id="zh-p12"><span class="chip">第 12 页</span>第二点是分行业的。如果你想去银行和金融服务，可以优先学数据库和系统可靠性：数据在不同系统之间怎么保持一致，出了故障怎么查清状态、恢复运行。如果你想去信息服务，可以优先练信息检索、来源核对和 AI 输出评估：能从大量资料里找到有用的信息，也能判断 AI 的回答哪些有依据、哪些还要核实。</p>
+<p>我们的分享就到这里，谢谢大家。</p>
+<details><summary>翻页提示</summary><ol><li value="11">在第 10 页说完「我们给大家两点建议」，翻到通用建议，再说「第一点是通用的」。按 1、2、3 的顺序讲，最后顺着下半圈讲回路。</li><li value="12">说「第二点是分行业的」时，翻到分领域建议，先讲左边白底的银行与金融服务，再讲右边深蓝底的信息服务。</li></ol></details>
+</section>
+  </article>
+  <article id="en" lang="en" hidden>
+<section><h2>Insight 2 · Engineers who build features are also asked to find the cause and verify the result</h2>
+<p id="en-p1"><span class="chip">Slide 1</span> Hello everyone, I'm [your name], and I'll be presenting our second insight. Based on the data analysis you just saw, our second insight is this: over these two years, as AI spread quickly, what companies ask of engineers has changed. The main change is that more and more job ads ask for two abilities. One is verification, and the other is a deep understanding of the technology.</p>
+<p id="en-p2"><span class="chip">Slide 2</span> The main evidence for this is this chart. We put the 2024 and 2026 job ads for all roles side by side and looked at how often each of eight skill themes is mentioned, and by how many percentage points that changed between the two years. A bar going up means the skill is mentioned more in 2026. A bar going down means it is mentioned less. You can see that the two on the far left rose the most: technical depth is up 15.8 percentage points, and verification is up 10.1. The biggest drop is on the far right, development process management, down 14.8 points.</p>
+<p id="en-p3"><span class="chip">Slide 3</span> But there is a question here: is verification mostly something test roles ask for? So we made a second chart. We removed the test roles from both years and looked only at the rest. From the ranking on the right, you can see that verification is the most mentioned skill in both years. By 2026, 75.6% of these ads mention it, which is about three in every four. Now look at the bottom left: with test roles removed, verification goes from 64.3% to 75.6%. It is still rising. So this requirement is not just for testers. It applies to the engineers who build features as well.</p>
+<p id="en-p4"><span class="chip">Slide 4</span> So why did this change? Our hypothesis is that one reason is AI. AI can help an engineer write a first version of the code very quickly. But once that code goes back into the existing system, someone still has to judge whether it affects what already works. DORA ran a study that analyzed feedback from Google engineers. One developer said that with AI, they spend less time writing code, but more time "babysitting the AI and reviewing what it is trying to do." It's like the seesaw on the right: the writing side gets lighter, and the reviewing side gets heavier.</p>
+<p id="en-p5"><span class="chip">Slide 5</span> Besides AI, business systems themselves need these two abilities. Here is a real example from Netflix. The top row is before the migration: a very simple query first goes to a coordinator node and is then forwarded to another availability zone. The bottom row is after the migration: the data can be read locally, with no cross-zone hop. What was the result? For the same query, average latency went from 26.72 milliseconds down to 6.51. The two dots on the chart move at speeds drawn in proportion to those two numbers. In this example, working out why the query was slow takes an understanding of the technology. Using before-and-after data to prove the change worked is verification.</p>
+<p>So if you are planning to look for a developer job, verification and technical understanding are things companies will ask of you too. Now let's look at the third insight.</p>
+<details><summary>Slide cues</summary><ol><li value="1">Open on the Insight 2 title slide as you say "Hello everyone."</li><li value="2">On "The main evidence for this is this chart," advance to the eight columns. Point to the two dark blue ones on the far left, then the biggest drop on the far right.</li><li value="3">On "But there is a question here," advance to the 75.6% slide. Point to the ranking on the right first, then "about 3 in every 4" on the left, then the bottom left to show the rise holds without test roles.</li><li value="4">On "So why did this change?", advance to the DORA respondent and the seesaw. Make clear this is one engineer's account.</li><li value="5">On "Besides AI," advance to the Netflix query paths. Follow the arrows through the two rows, then the latency on the right. The dots keep looping; no need to wait for them.</li></ol></details>
+</section>
+<section><h2>Insight 3 · AI is changing entry-level jobs: who gets hired, and what the work looks like</h2>
+<p id="en-p6"><span class="chip">Slide 6</span> Our third insight is that AI is changing entry-level jobs. There are two main changes. The first is hiring demand: companies are hiring more newcomers into AI-related roles. The second is the daily work: AI is showing up in what newcomers do, and the skills asked of them are changing with it. Let's look at each one.</p>
+<p id="en-p7"><span class="chip">Slide 7</span> First, hiring demand. This chart splits entry-level jobs into 17 role families and shows how each one's share of entry-level ads changed between the two years. You can see that the biggest gain is on the far left: AI engineering, meaning roles that build LLM applications. Its share went from 3.1% to 13.2%. After that come machine learning and DevOps. For comparison, backend stays at around 38%, basically unchanged. We also ran a check: looking only at April in both years and removing internships, AI engineering still rises, and machine learning falls slightly.</p>
+<p id="en-p8"><span class="chip">Slide 8</span> Now the second change, the daily work. Start with what the job involves. In this chart, one dot is one entry-level job ad. The dark blue dots are ads that explicitly mention an AI coding assistant or AI-assisted development. In 2024, it was 1 out of 452. In 2026, it is 88 out of 1,631, which is roughly 1 in 20.</p>
+<p id="en-p9"><span class="chip">Slide 9</span> How do the ads actually put it? Let's look at an internship posting from Guidewire. It asks the intern, under guidance from senior engineers, to use AI tools to prototype, refactor code and generate tests, and then to document the process. At the bottom of the screen is the ad's own wording: the intern takes end-to-end ownership of small, low-risk tasks. In other words, AI can get you started, but whether the result is right, and whether other people can follow it, is your responsibility. Our hypothesis is that AI makes a first version easier to produce, so teams are more willing to hand a well-scoped small task to a newcomer in full. A field experiment at three companies also found that less experienced developers gained more in completed tasks when they used AI. But how many teams really divide work this way is something the current data cannot tell us.</p>
+<p id="en-p10"><span class="chip">Slide 10</span> The work is changing, and so are the skills. This chart looks at two requirements: verification and documentation. Each circle is the ads that mention one of them, and the dark blue overlap in the middle is the ads that mention both. That share went from 23.2% to 32.9%, roughly from a quarter to a third. This is consistent with the example we just saw: AI gets you started, and you need to be able to explain how the result was verified and make sure someone else can take over. But how much of this rise comes from AI is something the current data cannot separate.</p>
+<p>So for entry-level jobs, AI changes more than who gets hired. It also changes what you do once you are in, and what you need to know.</p>
+<details><summary>Slide cues</summary><ol><li value="6">After "Now let's look at the third insight," advance to the Insight 3 title slide, then say "Our third insight is." Point to the 1 and the 2 at the bottom as you name the two changes.</li><li value="7">On "First, hiring demand," advance to the 17 role families. Give the AI engineering gain first, then use DevOps and backend for comparison.</li><li value="8">On "Now the second change, the daily work," advance to the two dot fields. Say that one dot is one ad, then compare how many dark blue dots are on each side.</li><li value="9">On "How do the ads actually put it?", advance to the task line. Point to the senior-engineer guidance on top, walk the three stations along the line, then the ad's wording at the bottom, then give our hypothesis.</li><li value="10">On "The work is changing, and so are the skills," advance to the two pairs of circles and point out that the dark blue overlap has grown.</li></ol></details>
+</section>
+<section><h2>Action · Advice for software engineering and data students</h2>
+<p>Based on these two insights, we have two pieces of advice.</p>
+<p id="en-p11"><span class="chip">Slide 11</span> The first is general: when you use AI in a project or an internship, put more of your effort into understanding and verifying. There are three steps. Step one, understand the project: what problem it solves, and where the technical crux is. Step two, before you start, set your acceptance criteria: what result counts as correct, and how you will check it. Step three, when you find a problem, find the cause, fix it, and test again under the same conditions. Finally, add the case you missed to the next round of checks.</p>
+<p id="en-p12"><span class="chip">Slide 12</span> The second is by industry. If you want to go into banking and financial services, prioritize databases and system reliability: how data stays consistent across systems, and how to establish the state and restore service after a failure. If you want to go into information services, practice information retrieval, source checking, and evaluating AI output: being able to find the useful information in a large set of sources, and to judge which parts of an AI answer are supported and which still need checking.</p>
+<p>That's all from us. Thank you.</p>
+<details><summary>Slide cues</summary><ol><li value="11">After "we have two pieces of advice" on slide 10, advance to the loop, then say "The first is general." Go through 1, 2, 3 in order, then follow the lower half of the ring back to step 2.</li><li value="12">On "The second is by industry," advance to the two panels. Cover banking and financial services on the white side first, then information services on the dark blue side.</li></ol></details>
+</section>
+  </article>
+  <p id="status" role="status"></p>
+</main>
+<script>
+(function () {
+  var root = document.documentElement, store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var lang = store.get('lang') === 'en' ? 'en' : 'zh';
+  var size = parseInt(store.get('size'), 10) || 19;
+  var msg = {
+    zh: { ready: '已保存到这台设备，没有网络也能打开。', first: '正在保存到这台设备，保持联网停留几秒。', none: '这个浏览器不支持离线保存，请保持联网。', version: '版本 ' },
+    en: { ready: 'Saved on this device. It opens without a network.', first: 'Saving to this device. Stay online for a few seconds.', none: 'This browser cannot save the page for offline use. Stay online.', version: 'Version ' }
+  };
+  var state = 'first';
+  function show() {
+    document.getElementById('zh').hidden = lang !== 'zh';
+    document.getElementById('en').hidden = lang !== 'en';
+    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    document.querySelectorAll('#jump a').forEach(function (a) { a.setAttribute('href', '#' + lang + '-p' + a.dataset.n); });
+    document.getElementById('status').textContent = msg[lang][state] + ' ' + msg[lang].version + 'e3954fcb';
+  }
+  function setSize(n) { size = Math.max(15, Math.min(32, n)); root.style.setProperty('--size', size + 'px'); store.set('size', size); }
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var y = window.scrollY, h = document.body.scrollHeight;
+      lang = b.dataset.lang; store.set('lang', lang); show();
+      window.scrollTo(0, y * document.body.scrollHeight / h);
+    });
+  });
+  document.getElementById('smaller').addEventListener('click', function () { setSize(size - 1); });
+  document.getElementById('larger').addEventListener('click', function () { setSize(size + 1); });
+  setSize(size); show();
+
+  // 讲的时候不让屏幕自己熄灭（浏览器支持时才生效）
+  var lock = null;
+  function keepAwake() {
+    if (!('wakeLock' in navigator) || lock || document.visibilityState !== 'visible') return;
+    navigator.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener('release', function () { lock = null; }); }).catch(function () {});
+  }
+  document.addEventListener('click', keepAwake);
+  document.addEventListener('visibilitychange', keepAwake);
+
+  if ('serviceWorker' in navigator) {
+    var had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; })
+      .then(function () { return caches.keys(); })
+      .then(function (keys) { if (keys.length) { state = 'ready'; show(); } })
+      .catch(function () {});
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (had) location.reload(); else { state = 'ready'; show(); } });
+  } else { state = 'none'; show(); }
+})();
+</script>
+</body>
+</html>
