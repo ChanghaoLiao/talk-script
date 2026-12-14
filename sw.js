@@ -1,4 +1,4 @@
-const CACHE = 'script-7726b448';
+const CACHE = 'script-1e53b7e0';
 const ASSETS = ['./', 'index.html', 'slides-zh.html', 'slides-en.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
